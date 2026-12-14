@@ -71,6 +71,12 @@
 /* Logos */
 #ens .brands{padding:56px 0;background:#fff}
 #ens .brands p{text-align:center;color:var(--slate);font-weight:600;font-size:15px;margin-bottom:28px}
+#ens .logo-slider{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#ens .logo-track{display:flex;gap:14px;width:max-content;animation:ens-logos 45s linear infinite}
+#ens .logo-slider:hover .logo-track{animation-play-state:paused}
+#ens .logo-track .logo-tile{flex:0 0 auto}
+@keyframes ens-logos{from{transform:translateX(calc(-50% - 7px))}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){#ens .logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}#ens .logo-track [data-dup]{display:none}}
 #ens .logo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 #ens .logo-tile{height:84px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center}
 #ens .logo-tile img{max-height:58px;max-width:170px;width:auto;object-fit:contain}
@@ -203,6 +209,55 @@
 #ens .screen{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
 #ens .screen video,#ens .screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
 
+#ens .tour-teaser{padding:0 0 104px}
+#ens .tt{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:#0E2240;color:#fff;border-radius:28px;overflow:hidden;text-decoration:none;padding:0 40px 0 0}
+#ens .tt img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+#ens .tt h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+#ens .tt p{color:#C9D5E8;margin-bottom:22px}
+@media (max-width:1000px){#ens .tt{grid-template-columns:1fr;padding:0 0 28px}#ens .tt>div{padding:0 24px}}
+/* Photos + 3D tours */
+#ens .tours{background:#0E2240;color:#fff}
+#ens .tours .head p{color:#C9D5E8}
+#ens .kick{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#F7941D;margin-bottom:12px}
+#ens .tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ens .tour-card{margin:0}
+#ens .tour{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#000}
+#ens .tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ens .tour-start{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:#1b2f52 center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:var(--f)}
+#ens .tour-start:before{content:"";position:absolute;inset:0;background:rgba(14,34,64,.45);transition:background .3s}
+#ens .tour-start:hover:before{background:rgba(14,34,64,.25)}
+#ens .tour-start.dark{background:linear-gradient(135deg,#1A73E8,#0E2240)}
+#ens .tour-start b{position:relative;font-size:22px}
+#ens .tour-start small{position:relative;font-size:14px;opacity:.85}
+#ens .tp{position:relative;width:72px;height:72px;border-radius:50%;background:#F7941D;display:grid;place-items:center}
+#ens .tp:after{content:"";margin-left:6px;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+#ens .tour-card figcaption{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;color:#C9D5E8;font-size:15px}
+#ens .tour-card figcaption b{color:#fff}
+#ens .tour-card figcaption a{margin-left:auto;color:#fff;font-weight:700}
+#ens .gal-title{font-size:26px;margin:64px 0 18px}
+#ens .gal-title span{display:block;font-size:15px;font-weight:500;color:#C9D5E8;margin-top:6px;letter-spacing:0}
+#ens .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#ens .ph{border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;aspect-ratio:3/2}
+#ens .ph.wide{grid-column:span 2;aspect-ratio:auto}
+#ens .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#ens .ph:hover img{transform:scale(1.04)}
+#ens .tour-plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:56px}
+#ens .tplan{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:22px;padding:26px}
+#ens .tplan.best{border-color:#F7941D;background:rgba(247,148,29,.1)}
+#ens .tplan .name{font-weight:700;color:#C9D5E8;font-size:15px}
+#ens .tprice{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+#ens .tplan p{color:#C9D5E8;font-size:15px}
+#ens .tfine{margin-top:18px;color:#C9D5E8;font-size:14px}
+#ens .tfine a{color:#F7941D;font-weight:700}
+#ens .photo-dlg{width:min(1200px,96vw);background:#000;padding:0;border-radius:16px;position:relative}
+#ens .photo-dlg img{width:100%;height:auto;max-height:82vh;object-fit:contain;display:block}
+#ens .photo-dlg p{color:#fff;text-align:center;padding:10px;font-size:14px}
+#ens .pclose,#ens .pnav{position:absolute;z-index:2;border:0;background:rgba(255,255,255,.15);color:#fff;width:46px;height:46px;border-radius:50%;font-size:26px;cursor:pointer}
+#ens .pclose{top:10px;right:10px}
+#ens .pnav{top:45%}#ens .prev{left:10px}#ens .next{right:10px}
+@media (max-width:1000px){#ens .tour-grid,#ens .tour-plans{grid-template-columns:1fr}#ens .tour{aspect-ratio:4/5}}
+@media (max-width:760px){#ens .photo-grid{grid-template-columns:1fr 1fr}#ens .ph.wide{grid-column:1/-1}}
+
 @media (max-width:1000px){
   #ens .hero .wrap{grid-template-columns:1fr;min-height:0}
   #ens .hero-copy{padding:56px 0 8px}
@@ -228,8 +283,41 @@
   #ens .logo-tile img{max-height:46px;max-width:130px}
 }
 </style>
+<style>
+#ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+#ensIntro.go{transform:translateY(-100%)}
+#ensIntro .row{display:flex;align-items:center;height:clamp(56px,9vw,110px);gap:clamp(6px,1vw,14px)}
+#ensIntro img{height:100%;width:auto;display:block}
+#ensIntro .mk{opacity:0;transform:scale(.35) rotate(-120deg);animation:ensMk .8s cubic-bezier(.34,1.56,.64,1) .15s forwards}
+#ensIntro .tx{clip-path:inset(0 100% 0 0);transform:translateX(-14px);animation:ensTx .75s cubic-bezier(.22,1,.36,1) .75s forwards}
+#ensIntro .bar{position:absolute;left:50%;top:calc(50% + clamp(44px,7vw,84px));height:3px;width:0;background:#F7941D;border-radius:3px;transform:translateX(-50%);animation:ensBar .6s ease-out 1.3s forwards}
+#ensIntro .strip{position:absolute;left:0;right:0;bottom:max(7vh,40px);overflow:hidden;opacity:0;animation:ensFade .6s ease-out .5s forwards;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#ensIntro .track{display:flex;gap:clamp(28px,4vw,56px);width:max-content;align-items:center;animation:ensSlide 9s linear infinite}
+#ensIntro .track img{height:clamp(34px,4.5vw,52px);width:auto;max-width:160px;object-fit:contain}
+@keyframes ensSlide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes ensFade{to{opacity:1}}
+@keyframes ensMk{to{opacity:1;transform:none}}
+@keyframes ensTx{to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ensBar{to{width:min(240px,40vw)}}
+@media (prefers-reduced-motion:reduce){#ensIntro{display:none}}
+</style>
 </head>
 <body style="margin:0">
+<div id="ensIntro" aria-hidden="true"><div class="row"><img class="mk" src="img/reveal-mark.webp" alt=""><img class="tx" src="img/reveal-text.webp" alt=""></div><div class="bar"></div><div class="strip"><div class="track"><img src="img/37bc7fc6c0.webp" alt=""><img src="img/6072321523.webp" alt=""><img src="img/f329013ee0.webp" alt=""><img src="img/b8f451c53f.webp" alt=""><img src="img/2a4aebd9a0.webp" alt=""><img src="img/e7ea3a3809.webp" alt=""><img src="img/c5e76bb52f.webp" alt=""><img src="img/d0e9e4f36a.webp" alt=""><img src="img/7b3e2642c1.webp" alt=""><img src="img/3f9915d942.webp" alt=""><img src="img/2b3c1d01b0.webp" alt=""><img src="img/6dbf429e21.webp" alt=""><img src="img/cdcb3297b8.webp" alt=""><img src="img/zappitelli.webp" alt=""><img src="img/sagets.webp" alt=""><img src="img/studio22.webp" alt=""><img src="img/37bc7fc6c0.webp" alt=""><img src="img/6072321523.webp" alt=""><img src="img/f329013ee0.webp" alt=""><img src="img/b8f451c53f.webp" alt=""><img src="img/2a4aebd9a0.webp" alt=""><img src="img/e7ea3a3809.webp" alt=""><img src="img/c5e76bb52f.webp" alt=""><img src="img/d0e9e4f36a.webp" alt=""><img src="img/7b3e2642c1.webp" alt=""><img src="img/3f9915d942.webp" alt=""><img src="img/2b3c1d01b0.webp" alt=""><img src="img/6dbf429e21.webp" alt=""><img src="img/cdcb3297b8.webp" alt=""><img src="img/zappitelli.webp" alt=""><img src="img/sagets.webp" alt=""><img src="img/studio22.webp" alt=""></div></div></div>
+<script>
+(function(){
+  var el=document.getElementById("ensIntro"),seen=false;
+  try{seen=sessionStorage.getItem("ensIntro")==="1"}catch(e){}
+  if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){el.remove();return}
+  try{sessionStorage.setItem("ensIntro","1")}catch(e){}
+  document.documentElement.style.overflow="hidden";
+  var done=false;
+  function finish(){if(done)return;done=true;el.classList.add("go");document.documentElement.style.overflow="";setTimeout(function(){el.remove()},800)}
+  setTimeout(finish,3000);
+  el.addEventListener("click",finish);
+  addEventListener("keydown",finish,{once:true});
+})();
+</script>
 <div id="ens">
 
 <header class="top">
@@ -238,6 +326,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#work">Our work</a>
       <a href="#how">How it works</a>
+      <a href="/tours">3D tours</a>
       <a href="#plans">Plans</a>
       <a href="#cases">Case studies</a>
       <a class="btn btn-blue" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
@@ -270,7 +359,7 @@
 <div class="brands">
   <div class="wrap">
     <p>Brands we work with</p>
-    <div class="logo-row"><div class="logo-tile"><img src="img/37bc7fc6c0.webp" alt="Chester County Kitchen &amp; Bath logo" loading="lazy"></div><div class="logo-tile"><img src="img/6072321523.webp" alt="SkyView Remodeling logo" loading="lazy"></div><div class="logo-tile"><img src="img/f329013ee0.webp" alt="HBA of Chester &amp; Delaware Counties logo" loading="lazy"></div><div class="logo-tile"><img src="img/b8f451c53f.webp" alt="JSR Automotive Art logo" loading="lazy"></div><div class="logo-tile"><img src="img/2a4aebd9a0.webp" alt="Trevdan Building Supply logo" loading="lazy"></div><div class="logo-tile"><img src="img/e7ea3a3809.webp" alt="Big Timber Tree Service logo" loading="lazy"></div><div class="logo-tile"><img src="img/c5e76bb52f.webp" alt="B. DeMichele Inc. logo" loading="lazy"></div><div class="logo-tile"><img src="img/d0e9e4f36a.webp" alt="CJ Outdoor Lighting logo" loading="lazy"></div><div class="logo-tile"><img src="img/7b3e2642c1.webp" alt="Moser Homes logo" loading="lazy"></div><div class="logo-tile"><img src="img/3f9915d942.webp" alt="Robinson's Furniture logo" loading="lazy"></div><div class="logo-tile"><img src="img/2b3c1d01b0.webp" alt="D'Amico Law logo" loading="lazy"></div><div class="logo-tile"><img src="img/6dbf429e21.webp" alt="Birdie Time Golf Co. logo" loading="lazy"></div><div class="logo-tile"><img src="img/cdcb3297b8.webp" alt="Ohio South Farm Products logo" loading="lazy"></div></div>
+    <div class="logo-slider"><div class="logo-track"><div class="logo-tile"><img src="img/37bc7fc6c0.webp" alt="Chester County Kitchen &amp; Bath logo" loading="lazy"></div><div class="logo-tile"><img src="img/6072321523.webp" alt="SkyView Remodeling logo" loading="lazy"></div><div class="logo-tile"><img src="img/f329013ee0.webp" alt="HBA of Chester &amp; Delaware Counties logo" loading="lazy"></div><div class="logo-tile"><img src="img/b8f451c53f.webp" alt="JSR Automotive Art logo" loading="lazy"></div><div class="logo-tile"><img src="img/2a4aebd9a0.webp" alt="Trevdan Building Supply logo" loading="lazy"></div><div class="logo-tile"><img src="img/e7ea3a3809.webp" alt="Big Timber Tree Service logo" loading="lazy"></div><div class="logo-tile"><img src="img/c5e76bb52f.webp" alt="B. DeMichele Inc. logo" loading="lazy"></div><div class="logo-tile"><img src="img/d0e9e4f36a.webp" alt="CJ Outdoor Lighting logo" loading="lazy"></div><div class="logo-tile"><img src="img/7b3e2642c1.webp" alt="Moser Homes logo" loading="lazy"></div><div class="logo-tile"><img src="img/3f9915d942.webp" alt="Robinson's Furniture logo" loading="lazy"></div><div class="logo-tile"><img src="img/2b3c1d01b0.webp" alt="D'Amico Law logo" loading="lazy"></div><div class="logo-tile"><img src="img/6dbf429e21.webp" alt="Birdie Time Golf Co. logo" loading="lazy"></div><div class="logo-tile"><img src="img/cdcb3297b8.webp" alt="Ohio South Farm Products logo" loading="lazy"></div><div class="logo-tile"><img src="img/zappitelli.webp" alt="Zappitelli Homes logo" loading="lazy"></div><div class="logo-tile"><img src="img/sagets.webp" alt="Saget's Formal Wear logo" loading="lazy"></div><div class="logo-tile"><img src="img/studio22.webp" alt="Studio 22 Pilates and Wellness logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/37bc7fc6c0.webp" aria-hidden="true" alt="Chester County Kitchen &amp; Bath logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/6072321523.webp" aria-hidden="true" alt="SkyView Remodeling logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/f329013ee0.webp" aria-hidden="true" alt="HBA of Chester &amp; Delaware Counties logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/b8f451c53f.webp" aria-hidden="true" alt="JSR Automotive Art logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/2a4aebd9a0.webp" aria-hidden="true" alt="Trevdan Building Supply logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/e7ea3a3809.webp" aria-hidden="true" alt="Big Timber Tree Service logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/c5e76bb52f.webp" aria-hidden="true" alt="B. DeMichele Inc. logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/d0e9e4f36a.webp" aria-hidden="true" alt="CJ Outdoor Lighting logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/7b3e2642c1.webp" aria-hidden="true" alt="Moser Homes logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/3f9915d942.webp" aria-hidden="true" alt="Robinson's Furniture logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/2b3c1d01b0.webp" aria-hidden="true" alt="D'Amico Law logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/6dbf429e21.webp" aria-hidden="true" alt="Birdie Time Golf Co. logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/cdcb3297b8.webp" aria-hidden="true" alt="Ohio South Farm Products logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/zappitelli.webp" aria-hidden="true" alt="Zappitelli Homes logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/sagets.webp" aria-hidden="true" alt="Saget's Formal Wear logo" loading="lazy"></div><div class="logo-tile" data-dup><img src="img/studio22.webp" aria-hidden="true" alt="Studio 22 Pilates and Wellness logo" loading="lazy"></div></div></div>
   </div>
 </div>
 
@@ -322,6 +411,15 @@
       <div class="stamp">9:02 PM</div>
       <div class="alert"><b>Team alert:</b> New lead, Sarah K., kitchen remodel, Malvern. Call tomorrow morning.</div>
     </div>
+  </div>
+</section>
+
+<section class="tour-teaser">
+  <div class="wrap">
+    <a class="tt" href="/tours">
+      <img src="img/birdie/whole-venue-sm.webp" alt="Birdie Time Golf Co. venue photo" loading="lazy">
+      <div><span class="kick">New: pro photos and 3D virtual tours</span><h2>Let customers walk through before they call</h2><p>Edited photos, an interactive 3D tour, a floor plan and a walkthrough video from one hour on site. From $500.</p><span class="btn btn-blue">See the photos and tours</span></div>
+    </a>
   </div>
 </section>
 
