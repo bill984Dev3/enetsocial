@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eNet Social | Social Media and Video for Local Businesses in West Chester, PA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Scoped to #ens so it drops into a WordPress full width HTML block without fighting the theme */
+#ens{
+  --blue:#4285F4; --blue-dk:#1A73E8; --blue-ink:#174EA6;
+  --sky:#EAF3FE; --sky-2:#F5F9FF; --line:#D6E4F7;
+  --ink:#0E2240; --slate:#51627C; --orange:#F26A1B;
+  --f:"Manrope", "Helvetica Neue", Arial, sans-serif;
+  font-family:var(--f); color:var(--ink); background:#fff;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+#ens *,#ens *::before,#ens *::after{box-sizing:border-box;margin:0;padding:0}
+#ens img,#ens video{max-width:100%;display:block}
+#ens a{color:inherit}
+#ens h1,#ens h2,#ens h3{font-weight:800;line-height:1.08;letter-spacing:-0.025em;text-wrap:balance}
+#ens p{text-wrap:pretty}
+#ens .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+#ens :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+#ens .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px var(--f);text-decoration:none;border-radius:999px;padding:15px 28px;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#ens .btn-blue{background:var(--blue);color:#fff}
+#ens .btn-blue:hover{background:var(--blue-dk)}
+#ens .btn-line{border-color:var(--line);background:#fff;color:var(--ink)}
+#ens .btn-line:hover{border-color:var(--blue);color:var(--blue-dk)}
+
+/* Header */
+#ens .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+#ens .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+#ens .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-0.02em}
+#ens .logo-mark{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;padding-bottom:3px;font-weight:800}
+#ens .nav{display:flex;gap:28px;align-items:center}
+#ens .nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--slate)}
+#ens .nav a:hover{color:var(--ink)}
+#ens .nav .btn{padding:10px 20px;font-size:15px;color:#fff}
+
+/* Hero */
+#ens .hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 100%);overflow:hidden}
+#ens .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:660px}
+#ens .hero-copy{padding:72px 0}
+#ens .hero h1{font-size:clamp(42px,6vw,78px);margin-bottom:24px}
+#ens .hero h1 span{display:block}
+#ens .hero-sub{font-size:20px;line-height:1.6;max-width:540px;color:var(--slate);margin-bottom:36px}
+#ens .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+#ens .proof{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap;color:var(--slate);font-size:15px}
+#ens .proof strong{display:block;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-0.01em}
+
+/* The reel wall: the one moving thing on the page */
+#ens .reels{height:660px;display:grid;grid-template-columns:1fr 1fr;gap:16px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+#ens .reel-col{display:flex;flex-direction:column;gap:16px;animation:ens-up 42s linear infinite}
+#ens .reel-col.down{animation-name:ens-down}
+#ens .reels:hover .reel-col{animation-play-state:paused}
+@keyframes ens-up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 8px))}}
+@keyframes ens-down{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#ens .reel-col{animation:none}}
+#ens .reel{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#cfe0f8;box-shadow:0 18px 40px rgba(23,78,166,.16);cursor:pointer;border:0;padding:0;width:100%}
+#ens .reel video{width:100%;height:100%;object-fit:cover}
+#ens .reel .tag{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;text-align:left;color:var(--ink)}
+#ens .reel .tag b{display:block;font-weight:800}
+
+/* Logos */
+#ens .brands{padding:56px 0;background:#fff}
+#ens .brands p{text-align:center;color:var(--slate);font-weight:600;font-size:15px;margin-bottom:28px}
+#ens .logo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+#ens .logo-tile{height:84px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center}
+#ens .logo-tile img{max-height:58px;max-width:170px;width:auto;object-fit:contain}
+
+/* Sections */
+#ens section.pad{padding:104px 0}
+#ens .sky{background:var(--sky)}
+#ens .head{max-width:760px;margin-bottom:44px}
+#ens .head h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:16px}
+#ens .head p{font-size:19px;color:var(--slate)}
+
+/* Work */
+#ens .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+#ens .tab{font:700 15px var(--f);padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+#ens .tab:hover{border-color:var(--blue)}
+#ens .tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#ens .tab span{opacity:.65;margin-left:6px;font-weight:600}
+#ens .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:230px;gap:18px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
+#ens .shelf[hidden]{display:none}
+#ens .tile{scroll-snap-align:start;text-align:left;border:0;background:none;cursor:pointer;font:inherit;color:inherit;padding:0}
+#ens .tile .frame{display:block;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#dbe9fd,#b9d3fa)}
+#ens .tile .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ens .tile .fallback{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:28px 18px;text-align:center;font-weight:800;font-size:18px;color:var(--blue-ink);line-height:1.2}
+#ens .tile .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:background .2s}
+#ens .tile .play svg{width:20px;height:20px;margin-left:4px;fill:var(--blue)}
+#ens .tile:hover .play{background:var(--blue)}
+#ens .tile:hover .play svg{fill:#fff}
+#ens .tile .cap{display:block;padding:12px 4px 0}
+#ens .tile .cap small{display:block;color:var(--slate);font-size:13px;font-weight:600}
+#ens .tile .cap b{font-size:16px;font-weight:800}
+
+/* How */
+#ens .month{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+#ens .step{background:#fff;border-radius:22px;padding:28px 24px}
+#ens .step .when{font-weight:800;font-size:34px;color:var(--blue);line-height:1;margin-bottom:14px;letter-spacing:-0.02em}
+#ens .step h3{font-size:20px;margin-bottom:8px}
+#ens .step p{color:var(--slate);font-size:15px}
+#ens .promises{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
+#ens .promise h3{font-size:19px;margin-bottom:6px}
+#ens .promise p{color:var(--slate);font-size:16px}
+
+/* Leads */
+#ens .leads .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+#ens .leads h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:20px}
+#ens .leads p{color:var(--slate);font-size:19px;margin-bottom:16px;max-width:520px}
+#ens .phone{max-width:360px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:36px;padding:28px 20px;box-shadow:0 30px 60px rgba(23,78,166,.14)}
+#ens .phone .who{text-align:center;font-weight:800;font-size:15px}
+#ens .phone .sub{text-align:center;color:var(--slate);font-size:13px;margin-bottom:20px}
+#ens .bubble{max-width:82%;padding:11px 15px;border-radius:20px;font-size:15px;line-height:1.4;margin-bottom:10px}
+#ens .bubble.them{background:#EEF1F5;border-bottom-left-radius:6px}
+#ens .bubble.us{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+#ens .stamp{font-size:12px;color:var(--slate);text-align:center;margin:4px 0 12px}
+#ens .alert{margin-top:16px;background:var(--sky);border-radius:16px;padding:12px 14px;font-size:14px}
+#ens .alert b{color:var(--blue-ink)}
+
+/* Plans */
+#ens .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+#ens .plan{border:2px solid var(--line);border-radius:26px;padding:38px;display:flex;flex-direction:column;background:#fff}
+#ens .plan.featured{border-color:var(--blue);background:var(--sky-2);box-shadow:0 24px 50px rgba(66,133,244,.14)}
+#ens .plan .name{font-weight:700;font-size:15px;color:var(--blue-dk);margin-bottom:4px}
+#ens .plan h3{font-size:30px;margin-bottom:18px}
+#ens .price{font-weight:800;font-size:58px;letter-spacing:-0.035em;line-height:1}
+#ens .price small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--slate)}
+#ens .plan .note{font-size:14px;color:var(--slate);margin:10px 0 26px}
+#ens .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:32px;flex:1}
+#ens .plan li{padding-left:30px;position:relative;font-size:16px;line-height:1.45}
+#ens .plan li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+#ens .addon{display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:center;background:var(--sky);border-radius:26px;padding:32px 38px;margin-bottom:24px}
+#ens .addon h3{font-size:25px;margin-bottom:6px}
+#ens .addon .rate{font-weight:800;font-size:21px;color:var(--blue-dk)}
+#ens .addon p{color:var(--slate);font-size:15px;margin-top:6px}
+#ens .addon ul{list-style:none;display:grid;gap:6px;font-size:15px}
+#ens .addon li::before{content:"✓";color:var(--blue);font-weight:800;margin-right:8px}
+#ens .else{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:26px;padding:24px 38px}
+#ens .else h3{font-size:23px}
+#ens details.print{margin-top:28px;color:var(--slate);font-size:15px}
+#ens details.print summary{cursor:pointer;font-weight:700;color:var(--ink)}
+#ens details.print ul{margin:12px 0 0 20px;display:grid;gap:6px}
+
+/* Cases */
+#ens .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ens .case{background:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:210px 1fr}
+#ens .case .tile .frame{border-radius:0;aspect-ratio:auto;height:100%;min-height:360px}
+#ens .case .tile .cap{display:none}
+#ens .case-body{padding:30px}
+#ens .case-logo{height:44px;width:auto;margin-bottom:16px}
+#ens .case .ind{font-size:14px;font-weight:700;color:var(--blue-dk);margin-bottom:6px}
+#ens .case h3{font-size:24px;margin-bottom:10px}
+#ens .case p{font-size:15px;color:var(--slate);margin-bottom:18px}
+#ens .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
+#ens .nums strong{display:block;font-size:26px;font-weight:800}
+#ens .nums span{font-size:13px;color:var(--slate)}
+
+/* Reviews */
+#ens .quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+#ens blockquote{border-radius:26px;padding:40px;background:var(--sky)}
+#ens blockquote.big{background:#fff;border:2px solid var(--blue)}
+#ens blockquote p{font-size:19px;line-height:1.55;margin-bottom:24px}
+#ens blockquote.big p{font-weight:700;font-size:25px;line-height:1.35;letter-spacing:-0.015em}
+#ens blockquote cite{font-style:normal;font-weight:800;font-size:15px}
+#ens blockquote cite span{display:block;font-weight:500;color:var(--slate)}
+#ens .stars{margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:16px}
+#ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
+#ens .stars a{font-weight:800;color:var(--blue-dk)}
+
+/* Final + footer */
+#ens .final{text-align:center}
+#ens .final h2{font-size:clamp(38px,5.4vw,68px);max-width:880px;margin:0 auto 20px}
+#ens .final p{font-size:20px;max-width:600px;margin:0 auto 36px;color:var(--slate)}
+#ens .final .cta-row{justify-content:center}
+#ens footer{background:#fff;border-top:1px solid var(--line);color:var(--slate);padding:56px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:15px}
+#ens footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+#ens footer .logo{color:var(--ink);margin-bottom:12px}
+#ens footer h4{color:var(--ink);font-size:15px;margin-bottom:10px}
+#ens footer a{text-decoration:none}
+#ens footer a:hover{color:var(--blue-dk)}
+#ens footer ul{list-style:none;display:grid;gap:6px}
+#ens .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+
+/* Modal */
+#ens dialog{border:0;border-radius:24px;padding:0;width:min(440px,92vw);background:#fff;color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.25)}
+#ens dialog::backdrop{background:rgba(14,34,64,.6)}
+#ens .modal-in{padding:20px}
+#ens .modal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+#ens .modal-bar small{display:block;color:var(--slate);font-size:13px;font-weight:600}
+#ens .modal-bar b{font-size:18px}
+#ens .modal-close{background:var(--sky);border:0;border-radius:999px;padding:8px 16px;font:700 14px var(--f);cursor:pointer;color:var(--ink)}
+#ens dialog.wide{width:min(900px,94vw)}
+#ens dialog.wide .screen{aspect-ratio:16/9}
+#ens .screen{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+#ens .screen video,#ens .screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+
+@media (max-width:1000px){
+  #ens .hero .wrap{grid-template-columns:1fr;min-height:0}
+  #ens .hero-copy{padding:56px 0 8px}
+  #ens .reels{height:460px;padding-bottom:24px}
+  #ens .month{grid-template-columns:1fr 1fr}
+  #ens .promises{grid-template-columns:1fr 1fr}
+  #ens .leads .wrap{grid-template-columns:1fr}
+  #ens .addon{grid-template-columns:1fr}
+  #ens .case-grid,#ens .quotes{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #ens .nav a:not(.btn){display:none}
+  #ens section.pad{padding:72px 0}
+  #ens .reels{height:400px}
+  #ens .plans,#ens .promises,#ens .month{grid-template-columns:1fr}
+  #ens .plan{padding:28px}
+  #ens .case{grid-template-columns:1fr}
+  #ens .case .tile .frame{min-height:0;aspect-ratio:16/11}
+  #ens footer .wrap{grid-template-columns:1fr}
+  #ens .shelf{grid-auto-columns:62%}
+  #ens blockquote{padding:28px}
+  #ens .logo-tile{height:70px}
+  #ens .logo-tile img{max-height:46px;max-width:130px}
+}
+</style>
+</head>
+<body style="margin:0">
+<div id="ens">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark">e</span>eNet Social</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Our work</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#cases">Case studies</a>
+      <a class="btn btn-blue" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span>Social media</span> <span>that brings in</span> <span>real customers</span></h1>
+      <p class="hero-sub">We write the scripts, you film on your phone or we come film for you, then we edit, post, run your Meta ads, and answer every lead the moment it comes in.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="#plans">See plans and pricing</a>
+        <a class="btn btn-line" href="#work">Watch our work</a>
+      </div>
+      <div class="proof">
+        <div><strong>Since 1992</strong>West Chester, PA</div>
+        <div><strong>5 stars</strong>340+ Google reviews</div>
+        <div><strong>No contracts</strong>Month to month</div>
+      </div>
+    </div>
+    <div class="reels" aria-label="Recent client videos">
+      <div class="reel-col" id="reelA"></div>
+      <div class="reel-col down" id="reelB"></div>
+    </div>
+  </div>
+</section>
+
+<div class="brands">
+  <div class="wrap">
+    <p>Brands we work with</p>
+    <div class="logo-row"><div class="logo-tile"><img src="img/37bc7fc6c0.webp" alt="Chester County Kitchen &amp; Bath logo" loading="lazy"></div><div class="logo-tile"><img src="img/6072321523.webp" alt="SkyView Remodeling logo" loading="lazy"></div><div class="logo-tile"><img src="img/f329013ee0.webp" alt="HBA of Chester &amp; Delaware Counties logo" loading="lazy"></div><div class="logo-tile"><img src="img/b8f451c53f.webp" alt="JSR Automotive Art logo" loading="lazy"></div><div class="logo-tile"><img src="img/2a4aebd9a0.webp" alt="Trevdan Building Supply logo" loading="lazy"></div><div class="logo-tile"><img src="img/e7ea3a3809.webp" alt="Big Timber Tree Service logo" loading="lazy"></div><div class="logo-tile"><img src="img/c5e76bb52f.webp" alt="B. DeMichele Inc. logo" loading="lazy"></div><div class="logo-tile"><img src="img/d0e9e4f36a.webp" alt="CJ Outdoor Lighting logo" loading="lazy"></div><div class="logo-tile"><img src="img/7b3e2642c1.webp" alt="Moser Homes logo" loading="lazy"></div><div class="logo-tile"><img src="img/3f9915d942.webp" alt="Robinson's Furniture logo" loading="lazy"></div><div class="logo-tile"><img src="img/2b3c1d01b0.webp" alt="D'Amico Law logo" loading="lazy"></div><div class="logo-tile"><img src="img/6dbf429e21.webp" alt="Birdie Time Golf Co. logo" loading="lazy"></div><div class="logo-tile"><img src="img/cdcb3297b8.webp" alt="Ohio South Farm Products logo" loading="lazy"></div></div>
+  </div>
+</div>
+
+<section class="pad sky" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>See what we make for businesses like yours</h2>
+      <p>Pick your industry and tap any video to watch it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Industries" id="tabs"></div>
+    <div id="shelves"></div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a month with us works</h2>
+      <p>You film, we do the rest. Or add a filming project and our team comes out.</p>
+    </div>
+    <div class="month">
+      <div class="step sky"><div class="when">1st</div><h3>Scripts arrive</h3><p>Exact filming instructions: what to film, framing, angles, lighting and phone settings.</p></div>
+      <div class="step sky"><div class="when">15th</div><h3>You upload</h3><p>Send us your videos and photos. Want us to film instead? Add a filming project any time.</p></div>
+      <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Every post sits in your content calendar until you approve it.</p></div>
+      <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We edit, write captions, post, run your Meta ads and send a monthly results report.</p></div>
+    </div>
+    <div class="promises">
+      <div class="promise"><h3>Every lead gets answered</h3><p>Your custom CRM texts and emails each new lead instantly, follows up, and alerts your team to call.</p></div>
+      <div class="promise"><h3>No setup fees</h3><p>Month one includes profile cleanup, brand kit and post templates, ad account and Meta Pixel, lead form, and CRM build.</p></div>
+      <div class="promise"><h3>Your ad money goes straight to Meta</h3><p>We never bill, hold or mark up ad spend. No contracts, cancel with 30 days notice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad sky leads">
+  <div class="wrap">
+    <div>
+      <h2>A lead comes in at 9pm. It gets a reply at 9pm.</h2>
+      <p>Every plan includes a custom CRM built for your leads. New leads get an instant text and email, automatic follow up, and your team gets an alert to call.</p>
+      <p>Most social media agencies stop at the post. We make sure the people who respond actually hear back.</p>
+      <a class="btn btn-blue" href="#plans" style="margin-top:12px">Compare plans</a>
+    </div>
+    <div class="phone" aria-label="Example of an instant lead reply">
+      <div class="who">New lead from Facebook</div>
+      <div class="sub">Kitchen remodel inquiry</div>
+      <div class="bubble them">Hi, saw your kitchen video. Do you do quotes in Malvern?</div>
+      <div class="stamp">9:02 PM</div>
+      <div class="bubble us">Hi Sarah, thanks for reaching out! Yes, we cover Malvern. When is a good time for a quick call this week?</div>
+      <div class="stamp">9:02 PM</div>
+      <div class="alert"><b>Team alert:</b> New lead, Sarah K., kitchen remodel, Malvern. Call tomorrow morning.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="plans">
+  <div class="wrap">
+    <div class="head">
+      <h2>Simple monthly plans</h2>
+      <p>Pick a plan, pay online, and we start this month. Ad spend is separate and paid directly to Meta.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">Plan A</div>
+        <h3>Social + Ads</h3>
+        <div class="price">$720<small> /month</small></div>
+        <div class="note">Ad spend is separate, paid directly to Meta.</div>
+        <ul>
+          <li>12 posts a month (9 photos, 3 short videos)</li>
+          <li>Facebook, Instagram and TikTok</li>
+          <li>Scripts and step by step filming instructions every month</li>
+          <li>1 Meta ad campaign a month</li>
+          <li>Custom CRM for your leads: instant text and email response, follow up, and alerts to your team</li>
+          <li>Approve every post before it goes live</li>
+          <li>Monthly results report</li>
+        </ul>
+        <a class="btn btn-line" href="#STRIPE-PLAN-A">Start Plan A</a>
+      </div>
+      <div class="plan featured">
+        <div class="name">Plan B</div>
+        <h3>Social Department</h3>
+        <div class="price">$1,280<small> /month</small></div>
+        <div class="note">Ad spend is separate, paid directly to Meta.</div>
+        <ul>
+          <li>22 posts a month (12 photos, 10 short videos)</li>
+          <li>Facebook, Instagram and TikTok</li>
+          <li>Scripts and step by step filming instructions every month</li>
+          <li>2 Meta ad campaigns a month</li>
+          <li>Custom CRM for your leads: instant text and email response, follow up, and alerts to your team</li>
+          <li>Approve every post before it goes live</li>
+          <li>Monthly results report</li>
+        </ul>
+        <a class="btn btn-blue" href="#STRIPE-PLAN-B">Start Plan B</a>
+      </div>
+    </div>
+    <div class="addon">
+      <div>
+        <h3>Add filming to either plan</h3>
+        <div class="rate">$160/hour, per project</div>
+        <p>Most projects take 3 to 4 hours ($480 to $640), covering filming, editing, delivery and revisions. Plus drive time.</p>
+      </div>
+      <ul>
+        <li>We write the scripts and plan every shot</li>
+        <li>Our team films on site</li>
+        <li>Edited and delivered ready to post</li>
+        <li>Add it whenever you need it</li>
+      </ul>
+      <a class="btn btn-blue" href="#CALENDLY-FILMING">Book a filming project</a>
+    </div>
+    <div class="else">
+      <h3>Looking for something else?</h3>
+      <a class="btn btn-blue" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
+    </div>
+    <details class="print">
+      <summary>The small print</summary>
+      <ul>
+        <li>Comments and messages are checked weekly, and anything important is flagged to you.</li>
+        <li>Each post or video includes 2 rounds of revisions. Additional revisions are billed at $160/hour.</li>
+        <li>If footage doesn't arrive by the 15th, that month's videos are made from photos, earlier footage and graphics.</li>
+        <li>Filming within Chester and Delaware County. Drive time is billed in addition.</li>
+        <li>Billed monthly in advance. Month to month, 30 days notice to cancel.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="pad sky" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <h2>Results from real local businesses</h2>
+      <p>What we made, where it ran, and what it brought in.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case">
+        <div data-case="JSR Automotive Art|Car Detail Reel"></div>
+        <div class="case-body">
+          <img class="case-logo" src="img/b8f451c53f.webp" alt="JSR Automotive Art logo">
+          <div class="ind">Automotive</div>
+          <h3>JSR Automotive Art</h3>
+          <p>Short videos from real shop footage, monthly posting, and Meta ads with instant lead follow up.</p>
+          <div class="nums"><div><strong>00K</strong><span>Views</span></div><div><strong>000</strong><span>Clicks</span></div><div><strong>00</strong><span>Leads</span></div></div>
+        </div>
+      </article>
+      <article class="case">
+        <div data-case="Chester County Kitchen & Bath|Stanton Kitchen"></div>
+        <div class="case-body">
+          <img class="case-logo" src="img/37bc7fc6c0.webp" alt="Chester County Kitchen and Bath logo">
+          <div class="ind">Remodeling</div>
+          <h3>Chester County Kitchen &amp; Bath</h3>
+          <p>Project walkthrough videos, showroom content, monthly posting and Meta ads.</p>
+          <div class="nums"><div><strong>00K</strong><span>Views</span></div><div><strong>000</strong><span>Clicks</span></div><div><strong>00</strong><span>Leads</span></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="reviews">
+  <div class="wrap">
+    <div class="head"><h2>What owners say</h2></div>
+    <div class="quotes">
+      <blockquote class="big">
+        <p>The content is consistent, professional, and actually brings in leads. What I like most is that I don't have to think about it.</p>
+        <cite>Danny Carr<span>Owner, Carr's Property Maintenance</span></cite>
+      </blockquote>
+      <blockquote>
+        <p>Very quickly he solved the problem that I've had for some time. He's personable and extremely efficient.</p>
+        <cite>HCP Sports Channel<span>Owner</span></cite>
+      </blockquote>
+    </div>
+    <div class="stars"><b>★★★★★</b><span>5 stars from 340+ reviews on Google.</span><a href="https://maps.app.goo.gl/Eu4GhxTCgoMRUpxM7" target="_blank" rel="noopener">Read our reviews</a></div>
+  </div>
+</section>
+
+<section class="pad sky final">
+  <div class="wrap">
+    <h2>Let's get your business posting this month</h2>
+    <p>Start a plan online in two minutes, or book a call and we'll put together exactly what you need.</p>
+    <div class="cta-row">
+      <a class="btn btn-blue" href="#plans">Start a plan</a>
+      <a class="btn btn-line" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/"><span class="logo-mark">e</span>eNet Social</a>
+      <p>Social media, video and Meta ads for local businesses. Part of eNet Web Services.</p>
+    </div>
+    <div>
+      <h4>Visit or call</h4>
+      <ul><li>200 N Church St</li><li>West Chester, PA 19380</li><li><a href="tel:+16107380800">610-738-0800</a></li></ul>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul><li><a href="#work">Our work</a></li><li><a href="#plans">Plans</a></li><li><a href="#cases">Case studies</a></li><li><a href="#CALENDLY-BOOK-A-CALL">Book a call</a></li></ul>
+    </div>
+    <div class="legal">© 2026 eNet Social Media. All rights reserved.</div>
+  </div>
+</footer>
+
+<dialog id="ensModal" aria-label="Video player">
+  <div class="modal-in">
+    <div class="modal-bar"><div><small id="ensClient"></small><b id="ensTitle"></b></div><button class="modal-close" type="button" id="ensClose">Close</button></div>
+    <div class="screen" id="ensScreen"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var WORK=[{"cat": "Home Builders", "vids": [{"c": "HBA", "t": "Open the Door", "id": "1P7xfXzciEGBYtvCR8F_SNj7ApqJCkRAr", "k": "HBA_Open_Door"}, {"c": "HBA", "t": "What Is the HBA", "id": "13HVFGsSWB0tdyH9LiuyXl1UUT6fq3C-G", "k": "HBA_What_Is"}, {"c": "HBA", "t": "The Usual (Holiday Party)", "id": "1yQb61PkNYO_p7ir5sYIe7PD0EbXB84n1", "k": "HBA_Usual"}]}, {"cat": "Remodeling", "vids": [{"c": "Chester County Kitchen & Bath", "t": "Fischer Kitchen", "id": "1cpk-PbnfeNQeeRRsd6R8enXEH3wuQaIC", "k": "CCKAB_Fischer"}, {"c": "Chester County Kitchen & Bath", "t": "Weaver Kitchen", "id": "1b-IIRD12vR5iNHrmNnNDYT9CSpLVTdrO", "k": "CCKAB_Weaver"}, {"c": "Chester County Kitchen & Bath", "t": "Stanton Kitchen", "id": "1vQcgYGNQwHxLZsHXvGtdM-lFqwBluDUn", "k": "CCKAB_Stanton"}, {"c": "Chester County Kitchen & Bath", "t": "New Storefront and Showroom", "id": "1iGg_CbUAG8IIGeerE5fNiAAIIZ284mEb", "k": "CCKAB_Storefront"}, {"c": "SkyView Remodeling", "t": "Commercial 1", "id": "1nZ8kOF5GcFmok2q6KEpy7G4AxjWlT8KU", "k": "SkyView_Commercial_1"}, {"c": "SkyView Remodeling", "t": "Commercial 2", "id": "1fXBstxdRDmJNKx3csQ6NB-SkPvD1iDHK", "k": "SkyView_Commercial_2"}, {"c": "SkyView Remodeling", "t": "Full Video", "id": "1gsSZI0OpQHHfWlFWWG5TSi9ClfCg6hQz", "k": "SkyView_Full"}]}, {"cat": "Contractors & Home Services", "vids": [{"c": "B. DeMichele Inc.", "t": "Backyard Transformation", "id": "1doSRStwDNFrQ1KF-_U41ttHEsyIDX8tG", "k": "DeMichele_Backyard"}, {"c": "Trevdan Building Supply", "t": "New Location", "id": "1XrDZnv-uThO5z0c-oe3xulJFrS7chWCR", "k": "Trevdan_New_Location"}, {"c": "DIY Fiberglass Pools", "t": "Pool Delivery Ad", "id": "1b0di78oPfeXWwpGlh9p3-pPx_79aJFwz", "k": "DIY_Pools_Delivery"}, {"c": "CJ Outdoor Lighting", "t": "Ad 1", "id": "101yI03gYQO6djq5F_ICHundaxu_78P9x", "k": "CJ_Ad_1"}, {"c": "CJ Outdoor Lighting", "t": "Ad 2", "id": "1f1E9B04mZXeNWR_psiv8psGdxnRfJw-U", "k": "CJ_Ad_2"}, {"c": "Big Timber Tree Service", "t": "Spot 1", "id": "1dEC2-pzkSB8xw1bCzt_g-JF3gwBXchuM", "k": "BigTimber_Spot_1"}, {"c": "Big Timber Tree Service", "t": "Spot 4", "id": "1ndHpwOH50xjsPzXqjozwzr47hqFyBftv", "k": "BigTimber_Spot_4"}, {"c": "DIY Fiberglass Pools", "t": "Pool Install", "id": "1Ax-V_ohvRgf18fs5FLd-kxNC2jvolWHd", "k": ""}, {"c": "B. DeMichele Inc.", "t": "Drone 4K", "id": "1UVfT-NxPuC_vRlTJXY4FS1FD-jy2rdOc", "k": "DeMichele_Drone_4K"}, {"c": "B. DeMichele Inc.", "t": "Drone 2025 Cut", "id": "1E2KrvjQTXYObsj_inlBh9ZMXZTKhgYxl", "k": ""}, {"c": "B. DeMichele Inc.", "t": "Drone Original", "id": "1kyoQIItAEjoZcQSn5eOpDEyhL6wstViL", "k": "DeMichele_Drone_Original"}, {"c": "Trevdan Building Supply", "t": "Chester Springs", "id": "1PdagCj36q2EyGPG8aOrtQb8Eb9gYHmn1", "k": "Trevdan_Chester_Springs"}, {"c": "Trevdan Building Supply", "t": "Harrisburg", "id": "1T7ZJNOhbXC4tNofT5agqDByBk3dQBU3n", "k": ""}, {"c": "Trevdan Building Supply", "t": "Mt Holly", "id": "1j-6YvnGTKj53spGkIap31uAcIA0Ua_LU", "k": "Trevdan_Mt_Holly"}, {"c": "Trevdan Building Supply", "t": "Poconos", "id": "1IfsDGos9HrgsPjQksz6Wk0h2y5n47RRy", "k": "Trevdan_Poconos"}, {"c": "Trevdan Building Supply", "t": "Montoursville", "id": "1A2b7eEqjNaqA6XUUn5BnRck52n2CDzsM", "k": "Trevdan_Montoursville"}]}, {"cat": "Automotive", "vids": [{"c": "Judge Mobile Wash", "t": "Meta Ad", "id": "1ziZnqPv33YaNnAYQHTIGTXrnoaLSWEI2", "k": "Judge_Mobile_Wash_-_Meta_Ad"}, {"c": "JSR Automotive Art", "t": "Expedition Reel", "id": "1JWGgVWhzRPfJpmKCvkFEzmq3pBXL323o", "k": "JSR_Expedition"}, {"c": "JSR Automotive Art", "t": "Car Detail Reel", "id": "17YNB6xy4mgF-YlTAXS4NqFHy4aKKE6N5", "k": "JSR_Car_Detail"}, {"c": "JSR Automotive Art", "t": "Real Shop Footage", "id": "1hzw3vywQLiXjWA96z0swBZxO_2p8VqOI", "k": "JSR_Shop"}, {"c": "Porsche", "t": "Commercial", "id": "13uqK-uen-GeeNEzY1UThR18QV4SkerPk", "k": "Porsche"}, {"c": "Subaru", "t": "Commercial", "id": "1SR2d2QTucTZI0BJkJ6iGtZETHwCfS4ox", "k": "Subaru"}]}, {"cat": "Retail", "vids": [{"c": "Saget's Formal Wear", "t": "Welcome to Saget's", "id": "1KksK-0X_f4W5HF0_bSAh-Nym8uxb7arh", "k": "Sagets_-_Welcome_to_Sagets"}, {"c": "Saget's Formal Wear", "t": "Just Got Engaged", "id": "11eAZ_Lbi5jyBZlXpEGAkVBLHyl7RPbU1", "k": "Sagets_-_Just_Got_Engaged"}, {"c": "Saget's Formal Wear", "t": "Every Detail Checked", "id": "1qZMD-mlej5Ju1tccYv1J8DlEPFp_2Wj7", "k": "Sagets_-_Every_Detail_Checked"}, {"c": "Saget's Formal Wear", "t": "Made Just for You", "id": "1iNA-HENGufSmU7sUteW-mVpfGYt3GT7q", "k": ""}, {"c": "Robinson's Furniture", "t": "Halloween Mattress Test", "id": "17M3j-JZMo55EluoCHJNw9d0kXxzzVaoj", "k": "Robinsons_Mattress"}, {"c": "Robinson's Furniture", "t": "Sectional Fabric Reel", "id": "1aWKrzsKwtATuazs7-2YpWm476p4a97lI", "k": ""}]}, {"cat": "Health & Fitness", "vids": [{"c": "Studio 22 Pilates", "t": "Welcome Ad", "id": "1pTo2ARzrQNHTGcymoX-XTrBTEllO0NEE", "k": ""}, {"c": "Studio 22 Pilates", "t": "$12 Session Ad", "id": "1_M8QWYrA3fcsSjtJiRBKOKfIouFTh8Vk", "k": ""}, {"c": "Studio 22 Pilates", "t": "Contrast Therapy Ad", "id": "1VE9qCW-_cwCJ4877_fYF_9rf5DeAnnth", "k": ""}]}, {"cat": "Professional Services", "vids": [{"c": "D'Amico Law", "t": "Living Will vs Health Care Directive", "id": "1UPlubFVG1IcYSoBTIVYQ-N-lBm0ZncP6", "k": "DAmico_Living_Will"}, {"c": "D'Amico Law", "t": "Estate Planning Done Differently", "id": "1jKaSDzcdKYGZmJn-vFSur2DgFj7M7-bj", "k": "DAmico_Estate"}, {"c": "D'Amico Law", "t": "No Will in Pennsylvania", "id": "1L9NSATt4BNd94Aiyh8dZdCxyHdDy4Qz3", "k": "DAmico_No_Will"}]}];
+  var LOCAL={"Sagets_-_Welcome_to_Sagets": {"u": "media/Sagets_-_Welcome_to_Sagets.mp4", "p": "media/Sagets_-_Welcome_to_Sagets.webp"}, "Sagets_-_Just_Got_Engaged": {"u": "media/Sagets_-_Just_Got_Engaged.mp4", "p": "media/Sagets_-_Just_Got_Engaged.webp"}, "Sagets_-_Every_Detail_Checked": {"u": "media/Sagets_-_Every_Detail_Checked.mp4", "p": "media/Sagets_-_Every_Detail_Checked.webp"}, "Judge_Mobile_Wash_-_Meta_Ad": {"u": "media/Judge_Mobile_Wash_-_Meta_Ad.mp4", "p": "media/Judge_Mobile_Wash_-_Meta_Ad.webp"}, "Trevdan_New_Location": {"u": "media/Trevdan_New_Location.mp4", "p": "media/Trevdan_New_Location.webp"}, "DAmico_Living_Will": {"u": "media/DAmico_Living_Will.mp4", "p": "media/DAmico_Living_Will.webp"}, "DIY_Pools_Delivery": {"u": "media/DIY_Pools_Delivery.mp4", "p": "media/DIY_Pools_Delivery.webp"}, "DeMichele_Backyard": {"u": "media/DeMichele_Backyard.mp4", "p": "media/DeMichele_Backyard.webp"}, "CJ_Ad_2": {"u": "media/CJ_Ad_2.mp4", "p": "media/CJ_Ad_2.webp", "o": "h"}, "BigTimber_Spot_1": {"u": "media/BigTimber_Spot_1.mp4", "p": "media/BigTimber_Spot_1.webp", "o": "v"}, "BigTimber_Spot_4": {"u": "media/BigTimber_Spot_4.mp4", "p": "media/BigTimber_Spot_4.webp", "o": "v"}, "CCKAB_Weaver": {"u": "media/CCKAB_Weaver.mp4", "p": "media/CCKAB_Weaver.webp", "o": "v"}, "DeMichele_Drone_4K": {"u": "media/DeMichele_Drone_4K.mp4", "p": "media/DeMichele_Drone_4K.webp", "o": "h"}, "DeMichele_Drone_Original": {"u": "media/DeMichele_Drone_Original.mp4", "p": "media/DeMichele_Drone_Original.webp", "o": "h"}, "Robinsons_Mattress": {"u": "media/Robinsons_Mattress.mp4", "p": "media/Robinsons_Mattress.webp", "o": "v"}, "SkyView_Commercial_2": {"u": "media/SkyView_Commercial_2.mp4", "p": "media/SkyView_Commercial_2.webp", "o": "v"}, "Trevdan_Poconos": {"u": "media/Trevdan_Poconos.mp4", "p": "media/Trevdan_Poconos.webp", "o": "h"}, "Trevdan_Chester_Springs": {"u": "media/Trevdan_Chester_Springs.mp4", "p": "media/Trevdan_Chester_Springs.webp", "o": "h"}, "Trevdan_Mt_Holly": {"u": "media/Trevdan_Mt_Holly.mp4", "p": "media/Trevdan_Mt_Holly.webp", "o": "v"}, "CCKAB_Fischer": {"u": "media/CCKAB_Fischer.mp4", "p": "media/CCKAB_Fischer.webp", "o": "h"}, "SkyView_Full": {"u": "media/SkyView_Full.mp4", "p": "media/SkyView_Full.webp", "o": "h"}, "CCKAB_Storefront": {"u": "media/CCKAB_Storefront.mp4", "p": "media/CCKAB_Storefront.webp", "o": "h"}, "SkyView_Commercial_1": {"u": "media/SkyView_Commercial_1.mp4", "p": "media/SkyView_Commercial_1.webp", "o": "v"}, "CCKAB_Stanton": {"u": "media/CCKAB_Stanton.mp4", "p": "media/CCKAB_Stanton.webp", "o": "v"}, "Porsche": {"u": "media/Porsche.mp4", "p": "media/Porsche.webp", "o": "v"}, "JSR_Car_Detail": {"u": "media/JSR_Car_Detail.mp4", "p": "media/JSR_Car_Detail.webp", "o": "v"}, "JSR_Expedition": {"u": "media/JSR_Expedition.mp4", "p": "media/JSR_Expedition.webp", "o": "v"}, "Subaru": {"u": "media/Subaru.mp4", "p": "media/Subaru.webp", "o": "h"}, "JSR_Shop": {"u": "media/JSR_Shop.mp4", "p": "media/JSR_Shop.webp", "o": "v"}, "HBA_What_Is": {"u": "media/HBA_What_Is.mp4", "p": "media/HBA_What_Is.webp", "o": "v"}, "HBA_Open_Door": {"u": "media/HBA_Open_Door.mp4", "p": "media/HBA_Open_Door.webp", "o": "v"}, "HBA_Usual": {"u": "media/HBA_Usual.mp4", "p": "media/HBA_Usual.webp", "o": "v"}, "DAmico_No_Will": {"u": "media/DAmico_No_Will.mp4", "p": "media/DAmico_No_Will.webp", "o": "v"}, "DAmico_Estate": {"u": "media/DAmico_Estate.mp4", "p": "media/DAmico_Estate.webp", "o": "v"}, "CJ_Ad_1": {"u": "media/CJ_Ad_1.mp4", "p": "media/CJ_Ad_1.webp", "o": "h"}, "Trevdan_Montoursville": {"u": "media/Trevdan_Montoursville.mp4", "p": "media/Trevdan_Montoursville.webp", "o": "h"}};
+  // Turn the embedded clips into playable URLs once
+  var SRC={};
+  Object.keys(LOCAL).forEach(function(k){
+    if(LOCAL[k].u){SRC[k]=LOCAL[k].u;return}
+    try{
+      var bin=atob(LOCAL[k].v), arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      SRC[k]=URL.createObjectURL(new Blob([arr],{type:"video/mp4"}));
+    }catch(e){}
+  });
+  var ALL={};
+  WORK.forEach(function(g){g.vids.forEach(function(v){ALL[v.c+"|"+v.t]=v})});
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+  var PLAY='<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
+  function tile(v){
+    var img = v.k ? '<img src="'+LOCAL[v.k].p+'" alt="">' :
+      '<img src="https://drive.google.com/thumbnail?id='+v.id+'&sz=w600" alt="" loading="lazy" onerror="this.remove()">';
+    return '<button class="tile" type="button" data-key="'+esc(v.c+"|"+v.t)+'"><span class="frame"><span class="fallback">'+esc(v.c)+'</span>'+img+PLAY+'</span>'+
+      '<span class="cap"><small>'+esc(v.c)+'</small><b>'+esc(v.t)+'</b></span></button>';
+  }
+
+  // Industry tabs
+  var DEF=WORK.findIndex(function(g){return g.cat==="Contractors & Home Services"}); if(DEF<0)DEF=0;
+  var tabs=document.getElementById("tabs"), shelves=document.getElementById("shelves");
+  WORK.forEach(function(g,i){
+    var id="ens-shelf-"+i;
+    tabs.insertAdjacentHTML("beforeend",'<button class="tab" role="tab" type="button" aria-controls="'+id+'" aria-selected="'+(i===DEF)+'">'+esc(g.cat)+'<span>'+g.vids.length+'</span></button>');
+    shelves.insertAdjacentHTML("beforeend",'<div class="shelf" role="tabpanel" id="'+id+'"'+(i===DEF?'':' hidden')+'>'+g.vids.map(tile).join("")+'</div>');
+  });
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest(".tab"); if(!b) return;
+    tabs.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t===b)});
+    shelves.querySelectorAll(".shelf").forEach(function(s){s.hidden=s.id!==b.getAttribute("aria-controls")});
+  });
+
+  // Case study videos
+  document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
+
+  // Hero reel wall with the real clips, doubled for a seamless loop
+  var keys=Object.keys(SRC);
+  var meta={};
+  WORK.forEach(function(g){g.vids.forEach(function(v){if(v.k) meta[v.k]=v})});
+  function reel(k){var v=meta[k];return '<button class="reel" type="button" data-key="'+esc(v.c+"|"+v.t)+'"><video src="'+SRC[k]+'" poster="'+LOCAL[k].p+'" muted loop playsinline autoplay preload="auto"></video><span class="tag"><b>'+esc(v.c)+'</b>'+esc(v.t)+'</span></button>'}
+  var a=["DeMichele_Backyard","Judge_Mobile_Wash_-_Meta_Ad","DAmico_Living_Will"], b=["Trevdan_New_Location","Sagets_-_Welcome_to_Sagets","JSR_Car_Detail"];
+  document.getElementById("reelA").innerHTML=a.concat(a).map(reel).join("");
+  document.getElementById("reelB").innerHTML=b.concat(b).map(reel).join("");
+  document.querySelectorAll(".reel video").forEach(function(v){var p=v.play(); if(p&&p.catch)p.catch(function(){})});
+
+  // Player
+  var dlg=document.getElementById("ensModal"), screen=document.getElementById("ensScreen");
+  document.getElementById("ens").addEventListener("click",function(e){
+    var t=e.target.closest("[data-key]"); if(!t||!dlg.showModal) return;
+    var v=ALL[t.getAttribute("data-key")]; if(!v) return;
+    document.getElementById("ensClient").textContent=v.c;
+    document.getElementById("ensTitle").textContent=v.t;
+    var wide = v.k && LOCAL[v.k] && LOCAL[v.k].o==="h";
+    dlg.classList.toggle("wide", !!wide);
+    screen.innerHTML = (v.k && SRC[v.k]) ?
+      '<video src="'+SRC[v.k]+'" controls autoplay playsinline></video>' :
+      '<iframe src="https://drive.google.com/file/d/'+v.id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    dlg.showModal();
+  });
+  function close(){screen.innerHTML="";dlg.close()}
+  document.getElementById("ensClose").addEventListener("click",close);
+  dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
+  dlg.addEventListener("cancel",function(){screen.innerHTML=""});
+})();
+</script>
+</div>
+</body>
+</html>
