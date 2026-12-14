@@ -228,8 +228,36 @@
   #ens .logo-tile img{max-height:46px;max-width:130px}
 }
 </style>
+<style>
+#ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+#ensIntro.go{transform:translateY(-100%)}
+#ensIntro .row{display:flex;align-items:center;height:clamp(56px,9vw,110px);gap:clamp(6px,1vw,14px)}
+#ensIntro img{height:100%;width:auto;display:block}
+#ensIntro .mk{opacity:0;transform:scale(.35) rotate(-120deg);animation:ensMk .8s cubic-bezier(.34,1.56,.64,1) .15s forwards}
+#ensIntro .tx{clip-path:inset(0 100% 0 0);transform:translateX(-14px);animation:ensTx .75s cubic-bezier(.22,1,.36,1) .75s forwards}
+#ensIntro .bar{position:absolute;left:50%;top:calc(50% + clamp(44px,7vw,84px));height:3px;width:0;background:#F7941D;border-radius:3px;transform:translateX(-50%);animation:ensBar .6s ease-out 1.3s forwards}
+@keyframes ensMk{to{opacity:1;transform:none}}
+@keyframes ensTx{to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ensBar{to{width:min(240px,40vw)}}
+@media (prefers-reduced-motion:reduce){#ensIntro{display:none}}
+</style>
 </head>
 <body style="margin:0">
+<div id="ensIntro" aria-hidden="true"><div class="row"><img class="mk" src="img/reveal-mark.webp" alt=""><img class="tx" src="img/reveal-text.webp" alt=""></div><div class="bar"></div></div>
+<script>
+(function(){
+  var el=document.getElementById("ensIntro"),seen=false;
+  try{seen=sessionStorage.getItem("ensIntro")==="1"}catch(e){}
+  if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){el.remove();return}
+  try{sessionStorage.setItem("ensIntro","1")}catch(e){}
+  document.documentElement.style.overflow="hidden";
+  var done=false;
+  function finish(){if(done)return;done=true;el.classList.add("go");document.documentElement.style.overflow="";setTimeout(function(){el.remove()},800)}
+  setTimeout(finish,2300);
+  el.addEventListener("click",finish);
+  addEventListener("keydown",finish,{once:true});
+})();
+</script>
 <div id="ens">
 
 <header class="top">
