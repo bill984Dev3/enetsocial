@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="/img/enet-icon.png">
+<link rel="icon" type="image/png" href="/img/enet-mark.png">
 <title>Pro Photos and 3D Virtual Tours | eNet Social Media, West Chester, PA</title>
 <meta name="description" content="Professional photos and interactive 3D virtual tours captured with Giraffe360. About an hour on site, delivered in a few days.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,8 @@
 #ens .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 #ens .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 #ens .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-0.02em}
-#ens .logo img{height:44px;width:auto}
+#ens .logo img{height:40px;width:40px}
+#ens .logo span{font-family:var(--f);font-weight:800;font-size:20px;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap}
 #ens footer .logo img{height:40px}
 #ens .logo-mark{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;padding-bottom:3px;font-weight:800}
 #ens .nav{display:flex;gap:28px;align-items:center}
@@ -278,13 +279,129 @@
   #ens .logo-tile img{max-height:46px;max-width:130px}
 }
 </style>
-<style>#ens .tours-page h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:16px}#ens .tours-page{padding-top:72px}#ens .nav a[aria-current]{color:var(--ink)}</style>
+<style>#ens .tours-page h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:16px}#ens .tours-page{padding-top:72px}@media (max-width:760px){#ens .tours-page{padding-top:40px}}#ens .nav a[aria-current]{color:var(--ink)}</style>
+<style id="ens-responsive">
+/* Responsive pass: header menu, tighter mobile spacing, swipeable rows */
+#ens .btn{white-space:nowrap}
+#ens .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+#ens .menu-btn span,#ens .menu-btn span::before,#ens .menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+#ens .menu-btn span::before,#ens .menu-btn span::after{content:"";position:absolute;left:0}
+#ens .menu-btn span::before{top:-6px}#ens .menu-btn span::after{top:6px}
+#ens .top.open .menu-btn span{background:transparent}
+#ens .top.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+#ens .top.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+#ens .top-actions{display:flex;align-items:center;gap:10px}
+#ens .top-cta{display:none}
+
+@media (max-width:1100px){
+  #ens .menu-btn{display:inline-flex}
+  #ens .top-cta{display:inline-flex;padding:10px 18px;font-size:15px}
+  #ens .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(14,34,64,.08);padding:8px 24px 20px}
+  #ens .top.open .nav{display:flex}
+  #ens .nav a:not(.btn){display:block;padding:14px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+  #ens .nav .btn{display:none}
+  #ens .top .wrap{position:relative}
+}
+
+@media (max-width:1000px){
+  #ens section.pad{padding:80px 0}
+  #ens .hero-copy{padding:48px 0 8px}
+  #ens .reels{height:420px}
+  #ens .tour-teaser{padding:0 0 80px}
+}
+
+@media (max-width:760px){
+  #ens{font-size:16px}
+  #ens .wrap{padding:0 20px}
+  #ens .top .wrap{height:64px;gap:12px}
+  #ens .logo{gap:8px}
+  #ens .logo img{height:34px;width:34px}
+  #ens .logo span{font-size:17px}
+  #ens section.pad{padding:56px 0}
+  #ens .head{margin-bottom:28px}
+  #ens .head h2,#ens .leads h2{font-size:clamp(28px,8vw,36px)}
+  #ens .head p,#ens .leads p{font-size:17px}
+
+  /* Hero */
+  #ens .hero h1{font-size:clamp(36px,10.5vw,46px);margin-bottom:18px}
+  #ens .hero-sub{font-size:17px;margin-bottom:26px}
+  #ens .hero .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #ens .hero .cta-row .btn{padding:14px 12px;font-size:15px}
+  #ens .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;font-size:13px;line-height:1.35}
+  #ens .proof strong{font-size:18px;margin-bottom:2px}
+  #ens .reels{height:380px;gap:12px;margin-top:8px}
+  #ens .reel-col{gap:12px}
+  #ens .reel{border-radius:16px}
+  #ens .reel .tag{left:8px;right:8px;bottom:8px;padding:6px 8px;font-size:11px;border-radius:9px}
+
+  /* Industry tabs: one swipeable row instead of five wrapped rows */
+  #ens .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:2px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #ens .tabs::-webkit-scrollbar{display:none}
+  #ens .tab{flex:0 0 auto;padding:9px 15px;font-size:14px}
+  #ens .shelf{grid-auto-columns:58%;gap:14px;margin:0 -20px;padding:4px 20px 16px;scroll-padding:0 20px}
+
+  /* How it works: compact 2 by 2 */
+  #ens .month{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px}
+  #ens .step{padding:18px 16px;border-radius:18px}
+  #ens .step .when{font-size:26px;margin-bottom:8px}
+  #ens .step h3{font-size:16px;margin-bottom:4px}
+  #ens .step p{font-size:14px;line-height:1.5}
+  #ens .promises{gap:22px}
+  #ens .promise h3{font-size:17px}
+  #ens .promise p{font-size:15px}
+
+  /* Lead reply */
+  #ens .leads .wrap{gap:36px}
+  #ens .phone{border-radius:28px;padding:22px 16px}
+
+  /* Tour teaser */
+  #ens .tour-teaser{padding:0 0 56px}
+  #ens .tt{border-radius:22px}
+  #ens .tt>div{padding:0 20px}
+  #ens .tt .btn{width:100%}
+
+  /* Plans */
+  #ens .plan{padding:26px 22px;border-radius:22px}
+  #ens .plan h3{font-size:26px}
+  #ens .price{font-size:48px}
+  #ens .plan .btn{width:100%}
+  #ens .addon{padding:26px 22px;gap:20px;border-radius:22px}
+  #ens .addon .btn{width:100%}
+  #ens .else{padding:22px;border-radius:22px;flex-direction:column;align-items:stretch;text-align:center}
+  #ens .else .btn{width:100%}
+
+  /* Cases and reviews */
+  #ens .case-body{padding:22px}
+  #ens .case h3{font-size:22px}
+  #ens .nums strong{font-size:22px}
+  #ens blockquote{padding:24px;border-radius:22px}
+  #ens blockquote p{font-size:17px}
+  #ens blockquote.big p{font-size:20px}
+
+  /* Final call and footer */
+  #ens .final h2{font-size:clamp(32px,9vw,42px)}
+  #ens .final p{font-size:17px}
+  #ens .final .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #ens footer{padding-top:44px}
+  #ens footer .wrap{gap:28px}
+
+  /* Video player fills the phone */
+  #ens dialog{width:94vw}
+  #ens .modal-in{padding:12px}
+}
+@media (max-width:350px){
+  #ens .hero .cta-row,#ens .final .cta-row{grid-template-columns:1fr}
+  #ens .proof{grid-template-columns:1fr 1fr}
+  #ens .top-cta{padding:9px 14px;font-size:14px}
+  #ens .logo span{font-size:15px}
+}
+</style>
 </head>
 <body style="margin:0">
 <div id="ens">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><img src="/img/enet-social-logo.webp" alt="eNet Social Media" width="471" height="96"></a>
+    <a class="logo" href="/"><img src="/img/enet-mark.png" alt="" width="500" height="500"><span>eNet Social Media</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/#work">Our work</a>
       <a href="/#how">How it works</a>
@@ -293,6 +410,10 @@
       <a href="/#cases">Case studies</a>
       <a class="btn btn-blue" href="/#CALENDLY-BOOK-A-CALL">Book a call</a>
     </nav>
+    <div class="top-actions">
+      <a class="btn btn-blue top-cta" href="/#CALENDLY-BOOK-A-CALL">Book a call</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -351,7 +472,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="/"><img src="/img/enet-social-logo.webp" alt="eNet Social Media" width="471" height="96"></a>
+      <a class="logo" href="/"><img src="/img/enet-mark.png" alt="" width="500" height="500"><span>eNet Social Media</span></a>
       <p>Social media, video and Meta ads for local businesses. Part of eNet Web Services.</p>
     </div>
     <div>
@@ -386,5 +507,10 @@
 })();
 </script>
 </div>
+<script>
+(function(){var top=document.querySelector("#ens .top");if(!top)return;var b=top.querySelector(".menu-btn");
+b.addEventListener("click",function(){var o=top.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){top.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
+</script>
 </body>
 </html>
