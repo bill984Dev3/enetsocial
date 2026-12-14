@@ -236,6 +236,11 @@
 #ensIntro .mk{opacity:0;transform:scale(.35) rotate(-120deg);animation:ensMk .8s cubic-bezier(.34,1.56,.64,1) .15s forwards}
 #ensIntro .tx{clip-path:inset(0 100% 0 0);transform:translateX(-14px);animation:ensTx .75s cubic-bezier(.22,1,.36,1) .75s forwards}
 #ensIntro .bar{position:absolute;left:50%;top:calc(50% + clamp(44px,7vw,84px));height:3px;width:0;background:#F7941D;border-radius:3px;transform:translateX(-50%);animation:ensBar .6s ease-out 1.3s forwards}
+#ensIntro .strip{position:absolute;left:0;right:0;bottom:max(7vh,40px);overflow:hidden;opacity:0;animation:ensFade .6s ease-out .5s forwards;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#ensIntro .track{display:flex;gap:clamp(28px,4vw,56px);width:max-content;align-items:center;animation:ensSlide 9s linear infinite}
+#ensIntro .track img{height:clamp(34px,4.5vw,52px);width:auto;max-width:160px;object-fit:contain}
+@keyframes ensSlide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes ensFade{to{opacity:1}}
 @keyframes ensMk{to{opacity:1;transform:none}}
 @keyframes ensTx{to{clip-path:inset(0 0 0 0);transform:none}}
 @keyframes ensBar{to{width:min(240px,40vw)}}
@@ -243,7 +248,7 @@
 </style>
 </head>
 <body style="margin:0">
-<div id="ensIntro" aria-hidden="true"><div class="row"><img class="mk" src="img/reveal-mark.webp" alt=""><img class="tx" src="img/reveal-text.webp" alt=""></div><div class="bar"></div></div>
+<div id="ensIntro" aria-hidden="true"><div class="row"><img class="mk" src="img/reveal-mark.webp" alt=""><img class="tx" src="img/reveal-text.webp" alt=""></div><div class="bar"></div><div class="strip"><div class="track"><img src="img/37bc7fc6c0.webp" alt=""><img src="img/6072321523.webp" alt=""><img src="img/f329013ee0.webp" alt=""><img src="img/b8f451c53f.webp" alt=""><img src="img/2a4aebd9a0.webp" alt=""><img src="img/e7ea3a3809.webp" alt=""><img src="img/c5e76bb52f.webp" alt=""><img src="img/d0e9e4f36a.webp" alt=""><img src="img/7b3e2642c1.webp" alt=""><img src="img/3f9915d942.webp" alt=""><img src="img/2b3c1d01b0.webp" alt=""><img src="img/6dbf429e21.webp" alt=""><img src="img/cdcb3297b8.webp" alt=""><img src="img/37bc7fc6c0.webp" alt=""><img src="img/6072321523.webp" alt=""><img src="img/f329013ee0.webp" alt=""><img src="img/b8f451c53f.webp" alt=""><img src="img/2a4aebd9a0.webp" alt=""><img src="img/e7ea3a3809.webp" alt=""><img src="img/c5e76bb52f.webp" alt=""><img src="img/d0e9e4f36a.webp" alt=""><img src="img/7b3e2642c1.webp" alt=""><img src="img/3f9915d942.webp" alt=""><img src="img/2b3c1d01b0.webp" alt=""><img src="img/6dbf429e21.webp" alt=""><img src="img/cdcb3297b8.webp" alt=""></div></div></div>
 <script>
 (function(){
   var el=document.getElementById("ensIntro"),seen=false;
@@ -253,7 +258,7 @@
   document.documentElement.style.overflow="hidden";
   var done=false;
   function finish(){if(done)return;done=true;el.classList.add("go");document.documentElement.style.overflow="";setTimeout(function(){el.remove()},800)}
-  setTimeout(finish,2300);
+  setTimeout(finish,3000);
   el.addEventListener("click",finish);
   addEventListener("keydown",finish,{once:true});
 })();
