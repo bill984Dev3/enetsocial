@@ -209,6 +209,12 @@
 #ens .screen{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
 #ens .screen video,#ens .screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
 
+#ens .tour-teaser{padding:0 0 104px}
+#ens .tt{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:#0E2240;color:#fff;border-radius:28px;overflow:hidden;text-decoration:none;padding:0 40px 0 0}
+#ens .tt img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+#ens .tt h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+#ens .tt p{color:#C9D5E8;margin-bottom:22px}
+@media (max-width:1000px){#ens .tt{grid-template-columns:1fr;padding:0 0 28px}#ens .tt>div{padding:0 24px}}
 /* Photos + 3D tours */
 #ens .tours{background:#0E2240;color:#fff}
 #ens .tours .head p{color:#C9D5E8}
@@ -320,7 +326,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#work">Our work</a>
       <a href="#how">How it works</a>
-      <a href="#tours">3D tours</a>
+      <a href="/tours">3D tours</a>
       <a href="#plans">Plans</a>
       <a href="#cases">Case studies</a>
       <a class="btn btn-blue" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
@@ -408,57 +414,14 @@
   </div>
 </section>
 
-<section class="pad tours" id="tours">
+<section class="tour-teaser">
   <div class="wrap">
-    <div class="head">
-      <span class="kick">New: pro photos and 3D virtual tours</span>
-      <h2>Let customers walk through before they call</h2>
-      <p>We shoot your space with a Giraffe360 camera and hand you edited photos, an interactive 3D tour, a floor plan and a walkthrough video. About an hour on site, all we need is access, and it's delivered in a few days.</p>
-    </div>
-
-    <div class="tour-grid">
-      <figure class="tour-card">
-        <div class="tour" data-src="https://tour.giraffe360.com/4c84a9f4b349435683cad21e3d825a9f/" data-title="Birdie Time Golf Co. 3D tour">
-          <button class="tour-start" type="button" style="background-image:url(img/birdie/whole-venue-sm.webp)"><span class="tp"></span><b>Walk through Birdie Time</b><small>Interactive 3D, any device</small></button>
-        </div>
-        <figcaption><b>Birdie Time Golf Co.</b> Indoor golf lounge, West Chester <a href="https://tour.giraffe360.com/4c84a9f4b349435683cad21e3d825a9f/" target="_blank" rel="noopener">Full screen</a></figcaption>
-      </figure>
-      <figure class="tour-card">
-        <div class="tour" data-src="https://tour.giraffe360.com/ba37fe508ab1443f8606c52ef7f72818/?lsf=1" data-title="Home 3D tour">
-          <button class="tour-start dark" type="button"><span class="tp"></span><b>Walk through a home</b><small>Interactive 3D, any device</small></button>
-        </div>
-        <figcaption><b>Residential home</b> Kitchen, living and bedrooms <a href="https://tour.giraffe360.com/ba37fe508ab1443f8606c52ef7f72818/?lsf=1" target="_blank" rel="noopener">Full screen</a></figcaption>
-      </figure>
-    </div>
-
-    <h3 class="gal-title">Birdie Time Golf Co. <span>Final edited photos. Tap any photo to see it full size.</span></h3>
-    <div class="photo-grid">
-      <button class="ph wide" type="button" data-full="img/birdie/whole-venue.webp" data-cap="The whole venue"><img src="img/birdie/whole-venue-sm.webp" alt="Birdie Time Golf Co. the whole venue" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/lounge-bar.webp" data-cap="Lounge and bar"><img src="img/birdie/lounge-bar-sm.webp" alt="Birdie Time Golf Co. lounge and bar" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/double-bay.webp" data-cap="Simulator bays"><img src="img/birdie/double-bay-sm.webp" alt="Birdie Time Golf Co. simulator bays" loading="lazy"></button>
-      <button class="ph wide" type="button" data-full="img/birdie/venue-putting-green.webp" data-cap="Venue and putting green"><img src="img/birdie/venue-putting-green-sm.webp" alt="Birdie Time Golf Co. venue and putting green" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/putting-green.webp" data-cap="Putting green"><img src="img/birdie/putting-green-sm.webp" alt="Birdie Time Golf Co. putting green" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/bar.webp" data-cap="Bar seating"><img src="img/birdie/bar-sm.webp" alt="Birdie Time Golf Co. bar seating" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/private-room.webp" data-cap="Private room"><img src="img/birdie/private-room-sm.webp" alt="Birdie Time Golf Co. private room" loading="lazy"></button>
-      <button class="ph " type="button" data-full="img/birdie/party-bay.webp" data-cap="Party bay"><img src="img/birdie/party-bay-sm.webp" alt="Birdie Time Golf Co. party bay" loading="lazy"></button>
-    </div>
-
-    <div class="tour-plans">
-      <div class="tplan"><div class="name">Photos</div><div class="tprice">$500</div><p>Every room, edited and ready to post.</p></div>
-      <div class="tplan best"><div class="name">Photos + 3D virtual tour</div><div class="tprice">$850</div><p>Plus the 3D tour, floor plan and walkthrough video.</p></div>
-      <div class="tplan add"><div class="name">Exterior and outdoor living</div><div class="tprice">+$200</div><p>Add to either package.</p></div>
-    </div>
-    <p class="tfine">Up to 5,000 sq ft. Larger and commercial spaces from $525 for photos and $900 with the 3D tour. Yours to use everywhere. <a href="#CALENDLY-BOOK-A-CALL">Book a shoot</a></p>
+    <a class="tt" href="/tours">
+      <img src="img/birdie/whole-venue-sm.webp" alt="Birdie Time Golf Co. venue photo" loading="lazy">
+      <div><span class="kick">New: pro photos and 3D virtual tours</span><h2>Let customers walk through before they call</h2><p>Edited photos, an interactive 3D tour, a floor plan and a walkthrough video from one hour on site. From $500.</p><span class="btn btn-blue">See the photos and tours</span></div>
+    </a>
   </div>
 </section>
-
-<dialog id="ensPhoto" class="photo-dlg" aria-label="Photo viewer">
-  <button class="pclose" type="button" aria-label="Close">&times;</button>
-  <button class="pnav prev" type="button" aria-label="Previous photo">&#8249;</button>
-  <img id="ensPhotoImg" alt="">
-  <button class="pnav next" type="button" aria-label="Next photo">&#8250;</button>
-  <p id="ensPhotoCap"></p>
-</dialog>
 
 <section class="pad" id="plans">
   <div class="wrap">
@@ -686,22 +649,6 @@
   document.getElementById("ensClose").addEventListener("click",close);
   dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
   dlg.addEventListener("cancel",function(){screen.innerHTML=""});
-  // 3D tours load on click
-  document.querySelectorAll("#ens .tour").forEach(function(t){
-    t.querySelector(".tour-start").addEventListener("click",function(){
-      t.innerHTML='<iframe src="'+t.dataset.src+'" title="'+t.dataset.title+'" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>';
-    });
-  });
-  // Photo viewer
-  var pd=document.getElementById("ensPhoto"),pi=document.getElementById("ensPhotoImg"),pc=document.getElementById("ensPhotoCap");
-  var phs=[].slice.call(document.querySelectorAll("#ens .ph")),pcur=0;
-  function pshow(i){pcur=(i+phs.length)%phs.length;pi.src=phs[pcur].dataset.full;pi.alt=phs[pcur].querySelector("img").alt;pc.textContent=phs[pcur].dataset.cap+"  ·  "+(pcur+1)+" / "+phs.length}
-  phs.forEach(function(b,i){b.addEventListener("click",function(){pshow(i);if(pd.showModal)pd.showModal()})});
-  pd.querySelector(".pclose").addEventListener("click",function(){pd.close()});
-  pd.querySelector(".prev").addEventListener("click",function(){pshow(pcur-1)});
-  pd.querySelector(".next").addEventListener("click",function(){pshow(pcur+1)});
-  pd.addEventListener("click",function(e){if(e.target===pd)pd.close()});
-  pd.addEventListener("keydown",function(e){if(e.key==="ArrowRight")pshow(pcur+1);if(e.key==="ArrowLeft")pshow(pcur-1)});
 })();
 </script>
 </div>

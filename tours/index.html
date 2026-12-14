@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="/img/enet-icon.png">
+<title>Pro Photos and 3D Virtual Tours | eNet Social Media, West Chester, PA</title>
+<meta name="description" content="Professional photos and interactive 3D virtual tours captured with Giraffe360. About an hour on site, delivered in a few days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Scoped to #ens so it drops into a WordPress full width HTML block without fighting the theme */
+#ens{
+  --blue:#4285F4; --blue-dk:#1A73E8; --blue-ink:#174EA6;
+  --sky:#EAF3FE; --sky-2:#F5F9FF; --line:#D6E4F7;
+  --ink:#0E2240; --slate:#51627C; --orange:#F26A1B;
+  --f:"Manrope", "Helvetica Neue", Arial, sans-serif;
+  font-family:var(--f); color:var(--ink); background:#fff;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+#ens *,#ens *::before,#ens *::after{box-sizing:border-box;margin:0;padding:0}
+#ens img,#ens video{max-width:100%;display:block}
+#ens a{color:inherit}
+#ens h1,#ens h2,#ens h3{font-weight:800;line-height:1.08;letter-spacing:-0.025em;text-wrap:balance}
+#ens p{text-wrap:pretty}
+#ens .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+#ens :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+#ens .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px var(--f);text-decoration:none;border-radius:999px;padding:15px 28px;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#ens .btn-blue{background:var(--blue);color:#fff}
+#ens .btn-blue:hover{background:var(--blue-dk)}
+#ens .btn-line{border-color:var(--line);background:#fff;color:var(--ink)}
+#ens .btn-line:hover{border-color:var(--blue);color:var(--blue-dk)}
+
+/* Header */
+#ens .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+#ens .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+#ens .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-0.02em}
+#ens .logo img{height:44px;width:auto}
+#ens footer .logo img{height:40px}
+#ens .logo-mark{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;padding-bottom:3px;font-weight:800}
+#ens .nav{display:flex;gap:28px;align-items:center}
+#ens .nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--slate)}
+#ens .nav a:hover{color:var(--ink)}
+#ens .nav .btn{padding:10px 20px;font-size:15px;color:#fff}
+
+/* Hero */
+#ens .hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-2) 100%);overflow:hidden}
+#ens .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:660px}
+#ens .hero-copy{padding:72px 0}
+#ens .hero h1{font-size:clamp(42px,6vw,78px);margin-bottom:24px}
+#ens .hero h1 span{display:block}
+#ens .hero-sub{font-size:20px;line-height:1.6;max-width:540px;color:var(--slate);margin-bottom:36px}
+#ens .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+#ens .proof{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap;color:var(--slate);font-size:15px}
+#ens .proof strong{display:block;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-0.01em}
+
+/* The reel wall: the one moving thing on the page */
+#ens .reels{height:660px;display:grid;grid-template-columns:1fr 1fr;gap:16px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+#ens .reel-col{display:flex;flex-direction:column;gap:16px;animation:ens-up 42s linear infinite}
+#ens .reel-col.down{animation-name:ens-down}
+#ens .reels:hover .reel-col{animation-play-state:paused}
+@keyframes ens-up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 8px))}}
+@keyframes ens-down{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#ens .reel-col{animation:none}}
+#ens .reel{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#cfe0f8;box-shadow:0 18px 40px rgba(23,78,166,.16);cursor:pointer;border:0;padding:0;width:100%}
+#ens .reel video{width:100%;height:100%;object-fit:cover}
+#ens .reel .tag{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;text-align:left;color:var(--ink)}
+#ens .reel .tag b{display:block;font-weight:800}
+
+/* Logos */
+#ens .brands{padding:56px 0;background:#fff}
+#ens .brands p{text-align:center;color:var(--slate);font-weight:600;font-size:15px;margin-bottom:28px}
+#ens .logo-slider{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#ens .logo-track{display:flex;gap:14px;width:max-content;animation:ens-logos 45s linear infinite}
+#ens .logo-slider:hover .logo-track{animation-play-state:paused}
+#ens .logo-track .logo-tile{flex:0 0 auto}
+@keyframes ens-logos{from{transform:translateX(calc(-50% - 7px))}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){#ens .logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}#ens .logo-track [data-dup]{display:none}}
+#ens .logo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+#ens .logo-tile{height:84px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center}
+#ens .logo-tile img{max-height:58px;max-width:170px;width:auto;object-fit:contain}
+
+/* Sections */
+#ens section.pad{padding:104px 0}
+#ens .sky{background:var(--sky)}
+#ens .head{max-width:760px;margin-bottom:44px}
+#ens .head h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:16px}
+#ens .head p{font-size:19px;color:var(--slate)}
+
+/* Work */
+#ens .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+#ens .tab{font:700 15px var(--f);padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+#ens .tab:hover{border-color:var(--blue)}
+#ens .tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#ens .tab span{opacity:.65;margin-left:6px;font-weight:600}
+#ens .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:230px;gap:18px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
+#ens .shelf[hidden]{display:none}
+#ens .tile{scroll-snap-align:start;text-align:left;border:0;background:none;cursor:pointer;font:inherit;color:inherit;padding:0}
+#ens .tile .frame{display:block;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#dbe9fd,#b9d3fa)}
+#ens .tile .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ens .tile .fallback{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:28px 18px;text-align:center;font-weight:800;font-size:18px;color:var(--blue-ink);line-height:1.2}
+#ens .tile .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:background .2s}
+#ens .tile .play svg{width:20px;height:20px;margin-left:4px;fill:var(--blue)}
+#ens .tile:hover .play{background:var(--blue)}
+#ens .tile:hover .play svg{fill:#fff}
+#ens .tile .cap{display:block;padding:12px 4px 0}
+#ens .tile .cap small{display:block;color:var(--slate);font-size:13px;font-weight:600}
+#ens .tile .cap b{font-size:16px;font-weight:800}
+
+/* How */
+#ens .month{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+#ens .step{background:#fff;border-radius:22px;padding:28px 24px}
+#ens .step .when{font-weight:800;font-size:34px;color:var(--blue);line-height:1;margin-bottom:14px;letter-spacing:-0.02em}
+#ens .step h3{font-size:20px;margin-bottom:8px}
+#ens .step p{color:var(--slate);font-size:15px}
+#ens .promises{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
+#ens .promise h3{font-size:19px;margin-bottom:6px}
+#ens .promise p{color:var(--slate);font-size:16px}
+
+/* Leads */
+#ens .leads .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+#ens .leads h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:20px}
+#ens .leads p{color:var(--slate);font-size:19px;margin-bottom:16px;max-width:520px}
+#ens .phone{max-width:360px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:36px;padding:28px 20px;box-shadow:0 30px 60px rgba(23,78,166,.14)}
+#ens .phone .who{text-align:center;font-weight:800;font-size:15px}
+#ens .phone .sub{text-align:center;color:var(--slate);font-size:13px;margin-bottom:20px}
+#ens .bubble{max-width:82%;padding:11px 15px;border-radius:20px;font-size:15px;line-height:1.4;margin-bottom:10px}
+#ens .bubble.them{background:#EEF1F5;border-bottom-left-radius:6px}
+#ens .bubble.us{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+#ens .stamp{font-size:12px;color:var(--slate);text-align:center;margin:4px 0 12px}
+#ens .alert{margin-top:16px;background:var(--sky);border-radius:16px;padding:12px 14px;font-size:14px}
+#ens .alert b{color:var(--blue-ink)}
+
+/* Plans */
+#ens .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+#ens .plan{border:2px solid var(--line);border-radius:26px;padding:38px;display:flex;flex-direction:column;background:#fff}
+#ens .plan.featured{border-color:var(--blue);background:var(--sky-2);box-shadow:0 24px 50px rgba(66,133,244,.14)}
+#ens .plan .name{font-weight:700;font-size:15px;color:var(--blue-dk);margin-bottom:4px}
+#ens .plan h3{font-size:30px;margin-bottom:18px}
+#ens .price{font-weight:800;font-size:58px;letter-spacing:-0.035em;line-height:1}
+#ens .price small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--slate)}
+#ens .plan .note{font-size:14px;color:var(--slate);margin:10px 0 26px}
+#ens .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:32px;flex:1}
+#ens .plan li{padding-left:30px;position:relative;font-size:16px;line-height:1.45}
+#ens .plan li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+#ens .addon{display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:center;background:var(--sky);border-radius:26px;padding:32px 38px;margin-bottom:24px}
+#ens .addon h3{font-size:25px;margin-bottom:6px}
+#ens .addon .rate{font-weight:800;font-size:21px;color:var(--blue-dk)}
+#ens .addon p{color:var(--slate);font-size:15px;margin-top:6px}
+#ens .addon ul{list-style:none;display:grid;gap:6px;font-size:15px}
+#ens .addon li::before{content:"✓";color:var(--blue);font-weight:800;margin-right:8px}
+#ens .else{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:26px;padding:24px 38px}
+#ens .else h3{font-size:23px}
+#ens details.print{margin-top:28px;color:var(--slate);font-size:15px}
+#ens details.print summary{cursor:pointer;font-weight:700;color:var(--ink)}
+#ens details.print ul{margin:12px 0 0 20px;display:grid;gap:6px}
+
+/* Cases */
+#ens .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ens .case{background:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:210px 1fr}
+#ens .case .tile .frame{border-radius:0;aspect-ratio:auto;height:100%;min-height:360px}
+#ens .case .tile .cap{display:none}
+#ens .case-body{padding:30px}
+#ens .case-logo{height:44px;width:auto;margin-bottom:16px}
+#ens .case .ind{font-size:14px;font-weight:700;color:var(--blue-dk);margin-bottom:6px}
+#ens .case h3{font-size:24px;margin-bottom:10px}
+#ens .case p{font-size:15px;color:var(--slate);margin-bottom:18px}
+#ens .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
+#ens .nums strong{display:block;font-size:26px;font-weight:800}
+#ens .nums span{font-size:13px;color:var(--slate)}
+
+/* Reviews */
+#ens .quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+#ens blockquote{border-radius:26px;padding:40px;background:var(--sky)}
+#ens blockquote.big{background:#fff;border:2px solid var(--blue)}
+#ens blockquote p{font-size:19px;line-height:1.55;margin-bottom:24px}
+#ens blockquote.big p{font-weight:700;font-size:25px;line-height:1.35;letter-spacing:-0.015em}
+#ens blockquote cite{font-style:normal;font-weight:800;font-size:15px}
+#ens blockquote cite span{display:block;font-weight:500;color:var(--slate)}
+#ens .stars{margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:16px}
+#ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
+#ens .stars a{font-weight:800;color:var(--blue-dk)}
+
+/* Final + footer */
+#ens .final{text-align:center}
+#ens .final h2{font-size:clamp(38px,5.4vw,68px);max-width:880px;margin:0 auto 20px}
+#ens .final p{font-size:20px;max-width:600px;margin:0 auto 36px;color:var(--slate)}
+#ens .final .cta-row{justify-content:center}
+#ens footer{background:#fff;border-top:1px solid var(--line);color:var(--slate);padding:56px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:15px}
+#ens footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+#ens footer .logo{color:var(--ink);margin-bottom:12px}
+#ens footer h4{color:var(--ink);font-size:15px;margin-bottom:10px}
+#ens footer a{text-decoration:none}
+#ens footer a:hover{color:var(--blue-dk)}
+#ens footer ul{list-style:none;display:grid;gap:6px}
+#ens .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+
+/* Modal */
+#ens dialog{border:0;border-radius:24px;padding:0;width:min(440px,92vw);background:#fff;color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.25)}
+#ens dialog::backdrop{background:rgba(14,34,64,.6)}
+#ens .modal-in{padding:20px}
+#ens .modal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+#ens .modal-bar small{display:block;color:var(--slate);font-size:13px;font-weight:600}
+#ens .modal-bar b{font-size:18px}
+#ens .modal-close{background:var(--sky);border:0;border-radius:999px;padding:8px 16px;font:700 14px var(--f);cursor:pointer;color:var(--ink)}
+#ens dialog.wide{width:min(900px,94vw)}
+#ens dialog.wide .screen{aspect-ratio:16/9}
+#ens .screen{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+#ens .screen video,#ens .screen iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+
+/* Photos + 3D tours */
+#ens .tours{background:#0E2240;color:#fff}
+#ens .tours .head p{color:#C9D5E8}
+#ens .kick{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#F7941D;margin-bottom:12px}
+#ens .tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ens .tour-card{margin:0}
+#ens .tour{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#000}
+#ens .tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ens .tour-start{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:#1b2f52 center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:var(--f)}
+#ens .tour-start:before{content:"";position:absolute;inset:0;background:rgba(14,34,64,.45);transition:background .3s}
+#ens .tour-start:hover:before{background:rgba(14,34,64,.25)}
+#ens .tour-start.dark{background:linear-gradient(135deg,#1A73E8,#0E2240)}
+#ens .tour-start b{position:relative;font-size:22px}
+#ens .tour-start small{position:relative;font-size:14px;opacity:.85}
+#ens .tp{position:relative;width:72px;height:72px;border-radius:50%;background:#F7941D;display:grid;place-items:center}
+#ens .tp:after{content:"";margin-left:6px;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+#ens .tour-card figcaption{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;color:#C9D5E8;font-size:15px}
+#ens .tour-card figcaption b{color:#fff}
+#ens .tour-card figcaption a{margin-left:auto;color:#fff;font-weight:700}
+#ens .gal-title{font-size:26px;margin:64px 0 18px}
+#ens .gal-title span{display:block;font-size:15px;font-weight:500;color:#C9D5E8;margin-top:6px;letter-spacing:0}
+#ens .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#ens .ph{border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;aspect-ratio:3/2}
+#ens .ph.wide{grid-column:span 2;aspect-ratio:auto}
+#ens .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#ens .ph:hover img{transform:scale(1.04)}
+#ens .tour-plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:56px}
+#ens .tplan{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:22px;padding:26px}
+#ens .tplan.best{border-color:#F7941D;background:rgba(247,148,29,.1)}
+#ens .tplan .name{font-weight:700;color:#C9D5E8;font-size:15px}
+#ens .tprice{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+#ens .tplan p{color:#C9D5E8;font-size:15px}
+#ens .tfine{margin-top:18px;color:#C9D5E8;font-size:14px}
+#ens .tfine a{color:#F7941D;font-weight:700}
+#ens .photo-dlg{width:min(1200px,96vw);background:#000;padding:0;border-radius:16px;position:relative}
+#ens .photo-dlg img{width:100%;height:auto;max-height:82vh;object-fit:contain;display:block}
+#ens .photo-dlg p{color:#fff;text-align:center;padding:10px;font-size:14px}
+#ens .pclose,#ens .pnav{position:absolute;z-index:2;border:0;background:rgba(255,255,255,.15);color:#fff;width:46px;height:46px;border-radius:50%;font-size:26px;cursor:pointer}
+#ens .pclose{top:10px;right:10px}
+#ens .pnav{top:45%}#ens .prev{left:10px}#ens .next{right:10px}
+@media (max-width:1000px){#ens .tour-grid,#ens .tour-plans{grid-template-columns:1fr}#ens .tour{aspect-ratio:4/5}}
+@media (max-width:760px){#ens .photo-grid{grid-template-columns:1fr 1fr}#ens .ph.wide{grid-column:1/-1}}
+
+@media (max-width:1000px){
+  #ens .hero .wrap{grid-template-columns:1fr;min-height:0}
+  #ens .hero-copy{padding:56px 0 8px}
+  #ens .reels{height:460px;padding-bottom:24px}
+  #ens .month{grid-template-columns:1fr 1fr}
+  #ens .promises{grid-template-columns:1fr 1fr}
+  #ens .leads .wrap{grid-template-columns:1fr}
+  #ens .addon{grid-template-columns:1fr}
+  #ens .case-grid,#ens .quotes{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #ens .nav a:not(.btn){display:none}
+  #ens section.pad{padding:72px 0}
+  #ens .reels{height:400px}
+  #ens .plans,#ens .promises,#ens .month{grid-template-columns:1fr}
+  #ens .plan{padding:28px}
+  #ens .case{grid-template-columns:1fr}
+  #ens .case .tile .frame{min-height:0;aspect-ratio:16/11}
+  #ens footer .wrap{grid-template-columns:1fr}
+  #ens .shelf{grid-auto-columns:62%}
+  #ens blockquote{padding:28px}
+  #ens .logo-tile{height:70px}
+  #ens .logo-tile img{max-height:46px;max-width:130px}
+}
+</style>
+<style>#ens .tours-page h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:16px}#ens .tours-page{padding-top:72px}#ens .nav a[aria-current]{color:var(--ink)}</style>
+</head>
+<body style="margin:0">
+<div id="ens">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/enet-social-logo.webp" alt="eNet Social Media" width="471" height="96"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Our work</a>
+      <a href="/#how">How it works</a>
+      <a href="/tours" aria-current="page">3D tours</a>
+      <a href="/#plans">Plans</a>
+      <a href="/#cases">Case studies</a>
+      <a class="btn btn-blue" href="/#CALENDLY-BOOK-A-CALL">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pad tours tours-page" id="tours">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick">New: pro photos and 3D virtual tours</span>
+      <h1>Let customers walk through before they call</h1>
+      <p>We shoot your space with a Giraffe360 camera and hand you edited photos, an interactive 3D tour, a floor plan and a walkthrough video. About an hour on site, all we need is access, and it's delivered in a few days.</p>
+    </div>
+
+    <div class="tour-grid">
+      <figure class="tour-card">
+        <div class="tour" data-src="https://tour.giraffe360.com/4c84a9f4b349435683cad21e3d825a9f/" data-title="Birdie Time Golf Co. 3D tour">
+          <button class="tour-start" type="button" style="background-image:url(/img/birdie/whole-venue-sm.webp)"><span class="tp"></span><b>Walk through Birdie Time</b><small>Interactive 3D, any device</small></button>
+        </div>
+        <figcaption><b>Birdie Time Golf Co.</b> Indoor golf lounge, West Chester <a href="https://tour.giraffe360.com/4c84a9f4b349435683cad21e3d825a9f/" target="_blank" rel="noopener">Full screen</a></figcaption>
+      </figure>
+      <figure class="tour-card">
+        <div class="tour" data-src="https://tour.giraffe360.com/ba37fe508ab1443f8606c52ef7f72818/?lsf=1" data-title="Home 3D tour">
+          <button class="tour-start dark" type="button"><span class="tp"></span><b>Walk through a home</b><small>Interactive 3D, any device</small></button>
+        </div>
+        <figcaption><b>Residential home</b> Kitchen, living and bedrooms <a href="https://tour.giraffe360.com/ba37fe508ab1443f8606c52ef7f72818/?lsf=1" target="_blank" rel="noopener">Full screen</a></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gal-title">Birdie Time Golf Co. <span>Final edited photos. Tap any photo to see it full size.</span></h3>
+    <div class="photo-grid">
+      <button class="ph wide" type="button" data-full="/img/birdie/whole-venue.webp" data-cap="The whole venue"><img src="/img/birdie/whole-venue-sm.webp" alt="Birdie Time Golf Co. the whole venue" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/lounge-bar.webp" data-cap="Lounge and bar"><img src="/img/birdie/lounge-bar-sm.webp" alt="Birdie Time Golf Co. lounge and bar" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/double-bay.webp" data-cap="Simulator bays"><img src="/img/birdie/double-bay-sm.webp" alt="Birdie Time Golf Co. simulator bays" loading="lazy"></button>
+      <button class="ph wide" type="button" data-full="/img/birdie/venue-putting-green.webp" data-cap="Venue and putting green"><img src="/img/birdie/venue-putting-green-sm.webp" alt="Birdie Time Golf Co. venue and putting green" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/putting-green.webp" data-cap="Putting green"><img src="/img/birdie/putting-green-sm.webp" alt="Birdie Time Golf Co. putting green" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/bar.webp" data-cap="Bar seating"><img src="/img/birdie/bar-sm.webp" alt="Birdie Time Golf Co. bar seating" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/private-room.webp" data-cap="Private room"><img src="/img/birdie/private-room-sm.webp" alt="Birdie Time Golf Co. private room" loading="lazy"></button>
+      <button class="ph " type="button" data-full="/img/birdie/party-bay.webp" data-cap="Party bay"><img src="/img/birdie/party-bay-sm.webp" alt="Birdie Time Golf Co. party bay" loading="lazy"></button>
+    </div>
+
+    <div class="tour-plans">
+      <div class="tplan"><div class="name">Photos</div><div class="tprice">$500</div><p>Every room, edited and ready to post.</p></div>
+      <div class="tplan best"><div class="name">Photos + 3D virtual tour</div><div class="tprice">$850</div><p>Plus the 3D tour, floor plan and walkthrough video.</p></div>
+      <div class="tplan add"><div class="name">Exterior and outdoor living</div><div class="tprice">+$200</div><p>Add to either package.</p></div>
+    </div>
+    <p class="tfine">Up to 5,000 sq ft. Larger and commercial spaces from $525 for photos and $900 with the 3D tour. Yours to use everywhere. <a href="/#CALENDLY-BOOK-A-CALL">Book a shoot</a></p>
+  </div>
+</section>
+
+<dialog id="ensPhoto" class="photo-dlg" aria-label="Photo viewer">
+  <button class="pclose" type="button" aria-label="Close">&times;</button>
+  <button class="pnav prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <img id="ensPhotoImg" alt="">
+  <button class="pnav next" type="button" aria-label="Next photo">&#8250;</button>
+  <p id="ensPhotoCap"></p>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/"><img src="/img/enet-social-logo.webp" alt="eNet Social Media" width="471" height="96"></a>
+      <p>Social media, video and Meta ads for local businesses. Part of eNet Web Services.</p>
+    </div>
+    <div>
+      <h4>Visit or call</h4>
+      <ul><li>200 N Church St</li><li>West Chester, PA 19380</li><li><a href="tel:+16107380800">610-738-0800</a></li></ul>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul><li><a href="/#work">Our work</a></li><li><a href="/#plans">Plans</a></li><li><a href="/tours">3D tours</a></li><li><a href="/#cases">Case studies</a></li><li><a href="/#CALENDLY-BOOK-A-CALL">Book a call</a></li></ul>
+    </div>
+    <div class="legal">© 2026 eNet Social Media. All rights reserved.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  // 3D tours load on click
+  document.querySelectorAll("#ens .tour").forEach(function(t){
+    t.querySelector(".tour-start").addEventListener("click",function(){
+      t.innerHTML='<iframe src="'+t.dataset.src+'" title="'+t.dataset.title+'" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>';
+    });
+  });
+  // Photo viewer
+  var pd=document.getElementById("ensPhoto"),pi=document.getElementById("ensPhotoImg"),pc=document.getElementById("ensPhotoCap");
+  var phs=[].slice.call(document.querySelectorAll("#ens .ph")),pcur=0;
+  function pshow(i){pcur=(i+phs.length)%phs.length;pi.src=phs[pcur].dataset.full;pi.alt=phs[pcur].querySelector("img").alt;pc.textContent=phs[pcur].dataset.cap+"  ·  "+(pcur+1)+" / "+phs.length}
+  phs.forEach(function(b,i){b.addEventListener("click",function(){pshow(i);if(pd.showModal)pd.showModal()})});
+  pd.querySelector(".pclose").addEventListener("click",function(){pd.close()});
+  pd.querySelector(".prev").addEventListener("click",function(){pshow(pcur-1)});
+  pd.querySelector(".next").addEventListener("click",function(){pshow(pcur+1)});
+  pd.addEventListener("click",function(e){if(e.target===pd)pd.close()});
+  pd.addEventListener("keydown",function(e){if(e.key==="ArrowRight")pshow(pcur+1);if(e.key==="ArrowLeft")pshow(pcur-1)});
+})();
+</script>
+</div>
+</body>
+</html>
