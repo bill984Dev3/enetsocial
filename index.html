@@ -223,6 +223,40 @@
 #ens .res-how h3{font-size:19px;margin-bottom:6px}#ens .res-how p{color:var(--slate);font-size:16px}
 @media (max-width:1000px){#ens .res-stats{grid-template-columns:1fr 1fr 1fr}#ens .res-big{grid-column:span 1}}
 @media (max-width:760px){#ens .res-card{padding:20px;border-radius:22px}#ens .res-stats{grid-template-columns:1fr 1fr}#ens .res-stats>div:last-child{grid-column:1/-1}#ens .res-stats strong{font-size:24px}#ens .res-big strong{font-size:34px}#ens .res-how{grid-template-columns:1fr;gap:20px}#ens .res-shot{overflow-x:auto}#ens .res-shot img{width:640px;max-width:none}}
+
+/* Mobile pass 2 */
+#ens .opt-more summary{display:none}
+#ens .opt-more{flex:1;display:flex;flex-direction:column}
+@media (max-width:760px){
+  #ens .opt{padding:24px 22px}
+  #ens .opt-price{font-size:46px}
+  #ens .opt-more{margin-bottom:18px;border-top:1px solid var(--line);padding-top:4px}
+  #ens .opt-more summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-weight:800;font-size:15px;color:var(--blue-dk);padding:12px 0;min-height:44px}
+  #ens .opt-more summary::-webkit-details-marker{display:none}
+  #ens .opt-more summary:after{content:"+";font-size:22px;line-height:1}
+  #ens .opt-more[open] summary:after{content:"\2212"}
+  #ens .opt-more ul{margin:6px 0 4px}
+  #ens .opt .btn{width:100%}
+  #ens .vol{width:100%}#ens .vol-b{flex:1;padding:11px 8px}
+  /* Other services: swipe row */
+  #ens .svc-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 16px;scroll-padding:0 20px;scrollbar-width:none}
+  #ens .svc-grid::-webkit-scrollbar{display:none}
+  #ens .svc{scroll-snap-align:start}
+  #ens .svc:last-child{grid-column:auto}
+  #ens .svc-body{padding:20px}#ens .svc-body h3{font-size:20px}#ens .svc-body p{font-size:15px}
+  #ens .swipe-hint{display:block}
+  /* Bigger tap targets */
+  #ens footer ul{gap:0}
+  #ens footer li a{display:block;padding:9px 0}
+  #ens footer .wrap>div:nth-child(3) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  #ens .res-more a,#ens .stars a{display:inline-block;padding:10px 0}
+  #ens .proof strong{font-size:17px}
+  #ens .proof{font-size:12.5px}
+  #ens .head h2{margin-bottom:12px}
+  #ens .res-card{padding:18px}
+  #ens .res-how,#ens .promises{gap:18px}
+}
+#ens .swipe-hint{display:none;font-size:13px;font-weight:700;color:var(--slate);margin:-8px 0 12px}
 #ens .q-stars{display:flex;align-items:center;gap:10px;color:#FBBC04;letter-spacing:3px;font-size:22px;line-height:1;margin-bottom:14px}#ens .g-logo{width:24px;height:24px;flex:none}
 #ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
 #ens .stars a{font-weight:800;color:var(--blue-dk)}
@@ -639,6 +673,7 @@
         <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
         <div class="opt-sub">Everything below included</div>
         <div class="opt-you">Your part: film on your phone and approve</div>
+        <details class="opt-more" open><summary>See everything included</summary>
         <ul>
           <li>We write your scripts and shot list</li>
           <li>You film on your phone and upload</li>
@@ -648,6 +683,7 @@
           <li>Every lead gets an instant text and email</li>
           <li>Monthly results report</li>
         </ul>
+        </details>
         <a class="btn btn-line opt-go" href="#STRIPE-PLAN-A" data-a="#STRIPE-PLAN-A" data-b="#STRIPE-PLAN-B">Start Option A</a>
       </div>
       <div class="opt best">
@@ -656,6 +692,7 @@
         <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
         <div class="opt-sub">+ shoot day from $480 (3 to 4 hours at $160/hour, plus drive time)</div>
         <div class="opt-you">Your part: just approve</div>
+        <details class="opt-more" open><summary>See everything included</summary>
         <ul>
           <li>We write your scripts and plan every shot</li>
           <li>Our crew films on site</li>
@@ -665,6 +702,7 @@
           <li>Every lead gets an instant text and email</li>
           <li>Monthly results report</li>
         </ul>
+        </details>
         <a class="btn btn-blue" href="#CALENDLY-FILMING">Start Option B</a>
       </div>
     </div>
@@ -759,6 +797,7 @@
 <section class="other" id="other">
   <div class="wrap">
     <div class="head"><span class="kick">Other services</span><h2>Photography, 3D tours and drone</h2><p>Need more than social media? We also shoot your space, inside and out.</p></div>
+    <p class="swipe-hint">Swipe to see all three &rarr;</p>
     <div class="svc-grid">
       <a class="svc" href="/tours#photos">
         <div class="svc-img"><img src="img/birdie/whole-venue-sm.webp" alt="Professional photo of Birdie Time Golf Co." loading="lazy"></div>
@@ -890,6 +929,9 @@
 (function(){var top=document.querySelector("#ens .top");if(!top)return;var b=top.querySelector(".menu-btn");
 b.addEventListener("click",function(){var o=top.classList.toggle("open");b.setAttribute("aria-expanded",o)});
 top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){top.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
+</script>
+<script>
+(function(){var mq=window.matchMedia("(max-width:760px)");function set(){document.querySelectorAll("#ens .opt-more").forEach(function(d){if(mq.matches)d.removeAttribute("open");else d.setAttribute("open","")})}set();if(mq.addEventListener)mq.addEventListener("change",set);else mq.addListener(set);})();
 </script>
 </body>
 </html>
