@@ -419,6 +419,19 @@
 }
 #ens .shelf.picks{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);overflow:visible;gap:22px;margin:0;padding:0;max-width:820px}
 @media (max-width:760px){#ens .shelf.picks{grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0}}
+#ens .mode-tabs{display:inline-flex;gap:6px;background:var(--sky);border-radius:999px;padding:6px;margin-bottom:26px;flex-wrap:wrap}
+#ens .mode{font:700 15px var(--f);border:0;background:none;color:var(--slate);padding:11px 22px;border-radius:999px;cursor:pointer}
+#ens .mode[aria-selected="true"]{background:var(--blue);color:#fff}
+#ens .mode-panel[hidden]{display:none}
+#ens .mode-lead{font-size:18px;color:var(--slate);margin-bottom:22px;max-width:720px}
+#ens .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:22px;margin-bottom:8px}
+#ens .cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
+#ens .cmp th,#ens .cmp td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#ens .cmp thead th{background:var(--sky);font-size:17px}
+#ens .cmp tbody th{font-weight:700;color:var(--slate);width:28%}
+#ens .cmp tr:last-child th,#ens .cmp tr:last-child td{border-bottom:0}
+#ens #m-compare+.promises,#ens .mode-panel+.promises{margin-top:56px}
+@media (max-width:760px){#ens .mode{padding:10px 16px;font-size:14px}#ens .cmp{font-size:14px}#ens .cmp th,#ens .cmp td{padding:12px 14px}}
 </style>
 </head>
 <body style="margin:0">
@@ -501,14 +514,53 @@
   <div class="wrap">
     <div class="head">
       <h2>How a month with us works</h2>
-      <p>You film, we do the rest. Or add a filming project and our team comes out.</p>
+      <p>Pick how you want your content made. Either way, we do the rest.</p>
     </div>
-    <div class="month">
-      <div class="step sky"><div class="when">1st</div><h3>Scripts arrive</h3><p>Exact filming instructions: what to film, framing, angles, lighting and phone settings.</p></div>
-      <div class="step sky"><div class="when">15th</div><h3>You upload</h3><p>Send us your videos and photos. Want us to film instead? Add a filming project any time.</p></div>
-      <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Every post sits in your content calendar until you approve it.</p></div>
-      <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We edit, write captions, post, run your Meta ads and send a monthly results report.</p></div>
+    <div class="mode-tabs" role="tablist" aria-label="Who films">
+      <button class="mode" role="tab" type="button" aria-selected="true" aria-controls="m-you">You film</button>
+      <button class="mode" role="tab" type="button" aria-selected="false" aria-controls="m-we">We film</button>
+      <button class="mode" role="tab" type="button" aria-selected="false" aria-controls="m-compare">Compare</button>
     </div>
+
+    <div class="mode-panel" id="m-you" role="tabpanel">
+      <p class="mode-lead">Included in every plan. You shoot on your phone, we handle everything else.</p>
+      <div class="month">
+        <div class="step sky"><div class="when">1st</div><h3>Scripts arrive</h3><p>Exact filming instructions: what to film, framing, angles, lighting and phone settings.</p></div>
+        <div class="step sky"><div class="when">15th</div><h3>You upload</h3><p>Send us your videos and photos from your phone.</p></div>
+        <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Every post sits in your content calendar until you approve it.</p></div>
+        <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We edit, write captions, post, run your Meta ads and send a monthly results report.</p></div>
+      </div>
+    </div>
+
+    <div class="mode-panel" id="m-we" role="tabpanel" hidden>
+      <p class="mode-lead">Add a filming project to either plan. $160/hour, most projects run 3 to 4 hours ($480 to $640) plus drive time.</p>
+      <div class="month">
+        <div class="step sky"><div class="when">Plan</div><h3>We script it</h3><p>We write the scripts and plan every shot with you before shoot day.</p></div>
+        <div class="step sky"><div class="when">Shoot</div><h3>We film on site</h3><p>Our team comes to you in Chester or Delaware County and films everything.</p></div>
+        <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Edited videos land in your content calendar for approval, with 2 rounds of revisions.</p></div>
+        <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We post, run your Meta ads and send a monthly results report.</p></div>
+      </div>
+    </div>
+
+    <div class="mode-panel" id="m-compare" role="tabpanel" hidden>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>You film</th><th>We film</th></tr></thead>
+          <tbody>
+            <tr><th>Who shoots</th><td>You, on your phone</td><td>Our team, on site</td></tr>
+            <tr><th>Cost</th><td>Included in Plan A and Plan B</td><td>$160/hour per project, usually $480 to $640, plus drive time</td></tr>
+            <tr><th>Scripts and shot list</th><td>We write them</td><td>We write them</td></tr>
+            <tr><th>Footage</th><td>You upload by the 15th</td><td>We schedule a shoot day with you</td></tr>
+            <tr><th>Editing, captions, posting</th><td>Included</td><td>Included</td></tr>
+            <tr><th>Meta ads and lead follow up</th><td>Included</td><td>Included</td></tr>
+            <tr><th>Where</th><td>Anywhere</td><td>Chester and Delaware County</td></tr>
+            <tr><th>Best for</th><td>Everyday content from your jobs, shop or team</td><td>Polished reels, launches, new locations and big projects</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cta-row" style="margin-top:22px"><a class="btn btn-blue" href="#plans">See plans</a><a class="btn btn-line" href="#CALENDLY-FILMING">Book a filming project</a></div>
+    </div>
+
     <div class="promises">
       <div class="promise"><h3>Every lead gets answered</h3><p>Your custom CRM texts and emails each new lead instantly, follows up, and alerts your team to call.</p></div>
       <div class="promise"><h3>No setup fees</h3><p>Month one includes profile cleanup, brand kit and post templates, ad account and Meta Pixel, lead form, and CRM build.</p></div>
@@ -732,6 +784,14 @@
   var tabs=document.getElementById("tabs"), shelves=document.getElementById("shelves");
   if(tabs) tabs.remove();
   shelves.innerHTML='<div class="shelf picks">'+SHOW.map(function(p){var v=ALL[p[0]];if(!v)return "";var n={c:v.c,t:p[1],id:v.id,k:v.k};ALL[n.c+"|"+n.t]=n;return tile(n)}).join("")+'</div>';
+
+  // How it works: You film / We film / Compare
+  var mt=document.querySelector("#ens .mode-tabs");
+  if(mt) mt.addEventListener("click",function(e){
+    var b=e.target.closest(".mode"); if(!b) return;
+    mt.querySelectorAll(".mode").forEach(function(t){t.setAttribute("aria-selected",t===b)});
+    document.querySelectorAll("#ens .mode-panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
+  });
 
   // Case study videos
   document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
