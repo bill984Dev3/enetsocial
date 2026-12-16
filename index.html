@@ -74,12 +74,12 @@
 /* Logos */
 #ens .brands{padding:56px 0;background:#fff}
 #ens .brands p{text-align:center;color:var(--slate);font-weight:600;font-size:15px;margin-bottom:28px}
-#ens .logo-slider{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-#ens .logo-track{display:flex;gap:14px;width:max-content;animation:ens-logos 45s linear infinite}
-#ens .logo-slider:hover .logo-track{animation-play-state:paused}
+#ens .logo-slider{overflow:hidden;position:relative}#ens .logo-slider:before,#ens .logo-slider:after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:2;pointer-events:none}#ens .logo-slider:before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}#ens .logo-slider:after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+#ens .logo-track{display:flex;gap:14px;width:max-content;animation:ens-logos 45s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media (hover:hover) and (pointer:fine){#ens .logo-slider:hover .logo-track{animation-play-state:paused}}
 #ens .logo-track .logo-tile{flex:0 0 auto}
-@keyframes ens-logos{from{transform:translateX(calc(-50% - 7px))}to{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){#ens .logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}#ens .logo-track [data-dup]{display:none}}
+@keyframes ens-logos{from{transform:translate3d(calc(-50% - 7px),0,0)}to{transform:translate3d(0,0,0)}}
+
 #ens .logo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 #ens .logo-tile{height:84px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center}
 #ens .logo-tile img{max-height:58px;max-width:170px;width:auto;object-fit:contain}
@@ -988,5 +988,6 @@ document.getElementById("ajClose").addEventListener("click",function(){toggle(fa
 <script>
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/joe-enetsocial"]');if(!a||!window.Calendly||!Calendly.initPopupWidget)return;e.preventDefault();Calendly.initPopupWidget({url:a.href});});
 </script>
+<script>(function(){function kick(){var t=document.querySelector("#ens .logo-track");if(!t)return;t.style.animation="none";void t.offsetWidth;t.style.animation="";}if(document.readyState==="complete")kick();else window.addEventListener("load",kick);window.addEventListener("pageshow",kick);document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});})();</script>
 </body>
 </html>
