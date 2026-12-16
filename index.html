@@ -257,6 +257,7 @@
   #ens .res-how,#ens .promises{gap:18px}
 }
 #ens .swipe-hint{display:none;font-size:13px;font-weight:700;color:var(--slate);margin:-8px 0 12px}
+#ens .opt-card{margin-top:10px;font-size:13px;line-height:1.45;color:var(--slate);text-align:center}#ens .opt-card a{color:var(--blue-dk);font-weight:700}
 #ens .q-stars{display:flex;align-items:center;gap:10px;color:#FBBC04;letter-spacing:3px;font-size:22px;line-height:1;margin-bottom:14px}#ens .g-logo{width:24px;height:24px;flex:none}
 #ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
 #ens .stars a{font-weight:800;color:var(--blue-dk)}
@@ -684,7 +685,8 @@
           <li>Monthly results report</li>
         </ul>
         </details>
-        <a class="btn btn-line opt-go" href="#STRIPE-PLAN-A" data-a="#STRIPE-PLAN-A" data-b="#STRIPE-PLAN-B">Start Option A</a>
+        <a class="btn btn-line opt-go" href="https://buy.stripe.com/14A4gzdKbcOpb3t1u41ZS00" data-a="https://buy.stripe.com/14A4gzdKbcOpb3t1u41ZS00" data-b="https://buy.stripe.com/aFadR921t01D6NdfkU1ZS02" target="_blank" rel="noopener">Start Option A &middot; Pay by bank</a>
+        <p class="opt-card">Pay by bank (ACH) to avoid the card fee. Prefer card? <a class="opt-card-go" href="https://buy.stripe.com/cNifZhcG7bKl3B1dcM1ZS01" data-a="https://buy.stripe.com/cNifZhcG7bKl3B1dcM1ZS01" data-b="https://buy.stripe.com/8x2fZh21t7u57Rh8Ww1ZS03" target="_blank" rel="noopener">Pay by card</a> (+<span class="v-fee">$21.82</span>/mo processing fee)</p>
       </div>
       <div class="opt best">
         <div class="opt-tag">Option B &middot; Most hands-off</div>
@@ -881,14 +883,14 @@
   });
 
   // Options: 12 or 22 posts switch
-  var V={a:{p:"$720",posts:"12 posts a month (9 photos, 3 videos)",ads:"1 Meta ad campaign a month"},b:{p:"$1,280",posts:"22 posts a month (12 photos, 10 videos)",ads:"2 Meta ad campaigns a month"}};
+  var V={a:{fee:"$21.82",p:"$720",posts:"12 posts a month (9 photos, 3 videos)",ads:"1 Meta ad campaign a month"},b:{fee:"$38.55",p:"$1,280",posts:"22 posts a month (12 photos, 10 videos)",ads:"2 Meta ad campaigns a month"}};
   document.querySelectorAll("#ens .vol-b").forEach(function(btn){btn.addEventListener("click",function(){
     var k=btn.dataset.v;
     document.querySelectorAll("#ens .vol-b").forEach(function(o){o.setAttribute("aria-pressed",o===btn)});
     document.querySelectorAll("#ens .v-price").forEach(function(e){e.textContent=V[k].p});
     document.querySelectorAll("#ens .v-posts").forEach(function(e){e.textContent=V[k].posts});
     document.querySelectorAll("#ens .v-ads").forEach(function(e){e.textContent=V[k].ads});
-    var g=document.querySelector("#ens .opt-go"); if(g) g.setAttribute("href",g.dataset[k]);
+    document.querySelectorAll("#ens .opt-go,#ens .opt-card-go").forEach(function(g){g.setAttribute("href",g.dataset[k])});document.querySelectorAll("#ens .v-fee").forEach(function(e){e.textContent=V[k].fee});
   })});
 
   // Case study videos
