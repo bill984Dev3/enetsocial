@@ -417,6 +417,8 @@
   #ens .top-cta{padding:9px 14px;font-size:14px}
   #ens .logo span{font-size:15px}
 }
+#ens .shelf.picks{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);overflow:visible;gap:22px;margin:0;padding:0;max-width:820px}
+@media (max-width:760px){#ens .shelf.picks{grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0}}
 </style>
 </head>
 <body style="margin:0">
@@ -488,7 +490,7 @@
   <div class="wrap">
     <div class="head">
       <h2>See what we make for businesses like yours</h2>
-      <p>Pick your industry and tap any video to watch it.</p>
+      <p>Tap any video to watch it.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Industries" id="tabs"></div>
     <div id="shelves"></div>
@@ -725,19 +727,11 @@
       '<span class="cap"><small>'+esc(v.c)+'</small><b>'+esc(v.t)+'</b></span></button>';
   }
 
-  // Industry tabs
-  var DEF=WORK.findIndex(function(g){return g.cat==="Contractors & Home Services"}); if(DEF<0)DEF=0;
+  // Featured work: six picks in one grid, no industry tabs
+  var SHOW=["HBA|Fox Lane Homes Room Tour","Trevdan Building Supply|New Location with Tim","Chester County Kitchen & Bath|Stanton Kitchen","B. DeMichele Inc.|Backyard Transformation","JSR Automotive Art|Car Detail Reel","Saget's Formal Wear|Welcome to Saget's"];
   var tabs=document.getElementById("tabs"), shelves=document.getElementById("shelves");
-  WORK.forEach(function(g,i){
-    var id="ens-shelf-"+i;
-    tabs.insertAdjacentHTML("beforeend",'<button class="tab" role="tab" type="button" aria-controls="'+id+'" aria-selected="'+(i===DEF)+'">'+esc(g.cat)+'<span>'+g.vids.length+'</span></button>');
-    shelves.insertAdjacentHTML("beforeend",'<div class="shelf" role="tabpanel" id="'+id+'"'+(i===DEF?'':' hidden')+'>'+g.vids.map(tile).join("")+'</div>');
-  });
-  tabs.addEventListener("click",function(e){
-    var b=e.target.closest(".tab"); if(!b) return;
-    tabs.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t===b)});
-    shelves.querySelectorAll(".shelf").forEach(function(s){s.hidden=s.id!==b.getAttribute("aria-controls")});
-  });
+  if(tabs) tabs.remove();
+  shelves.innerHTML='<div class="shelf picks">'+SHOW.map(function(k){return ALL[k]}).filter(Boolean).map(tile).join("")+'</div>';
 
   // Case study videos
   document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
