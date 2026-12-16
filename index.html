@@ -728,10 +728,10 @@
   }
 
   // Featured work: six picks in one grid, no industry tabs
-  var SHOW=["HBA|Fox Lane Homes Room Tour","Trevdan Building Supply|New Location with Tim","Chester County Kitchen & Bath|Stanton Kitchen","B. DeMichele Inc.|Backyard Transformation","JSR Automotive Art|Car Detail Reel","Saget's Formal Wear|Welcome to Saget's"];
+  var SHOW=[["HBA|Fox Lane Homes Room Tour","Real Estate Reel"],["JSR Automotive Art|Car Detail Reel","Car Detail Reel"],["Trevdan Building Supply|New Location with Tim","Commercial Reel"]];
   var tabs=document.getElementById("tabs"), shelves=document.getElementById("shelves");
   if(tabs) tabs.remove();
-  shelves.innerHTML='<div class="shelf picks">'+SHOW.map(function(k){return ALL[k]}).filter(Boolean).map(tile).join("")+'</div>';
+  shelves.innerHTML='<div class="shelf picks">'+SHOW.map(function(p){var v=ALL[p[0]];if(!v)return "";var n={c:v.c,t:p[1],id:v.id,k:v.k};ALL[n.c+"|"+n.t]=n;return tile(n)}).join("")+'</div>';
 
   // Case study videos
   document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
