@@ -933,5 +933,10 @@ top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",fu
 <script>
 (function(){var mq=window.matchMedia("(max-width:760px)");function set(){document.querySelectorAll("#ens .opt-more").forEach(function(d){if(mq.matches)d.removeAttribute("open");else d.setAttribute("open","")})}set();if(mq.addEventListener)mq.addEventListener("change",set);else mq.addListener(set);})();
 </script>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/joe-enetsocial"]');if(!a||!window.Calendly||!Calendly.initPopupWidget)return;e.preventDefault();Calendly.initPopupWidget({url:a.href});});
+</script>
 </body>
 </html>
