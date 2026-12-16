@@ -363,7 +363,69 @@
   #ens .logo-tile{height:70px}
   #ens .logo-tile img{max-height:46px;max-width:130px}
 }
-#ens .area{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:0 auto 28px;padding:14px 18px;border-radius:16px;background:#FFF4EC;border:1px solid #FFD3B0;color:#1A2A8C;font-size:15px;line-height:1.45;text-align:left}#ens .area svg{width:20px;height:20px;flex:none;color:var(--orange);margin-top:1px}#ens .area a{color:var(--orange);font-weight:700;white-space:nowrap}#ens .area.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;margin:0 0 24px}#ens .svc-area{font-size:13px;color:#5B6B8C;margin:-8px 0 14px}</style>
+#ens .area{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:0 auto 28px;padding:14px 18px;border-radius:16px;background:#FFF4EC;border:1px solid #FFD3B0;color:#1A2A8C;font-size:15px;line-height:1.45;text-align:left}#ens .area svg{width:20px;height:20px;flex:none;color:var(--orange);margin-top:1px}#ens .area a{color:var(--orange);font-weight:700;white-space:nowrap}#ens .area.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;margin:0 0 24px}#ens .svc-area{font-size:13px;color:#5B6B8C;margin:-8px 0 14px}
+/* Simple version */
+#ens .top-call{display:none}
+#ens .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#ens .pk{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+#ens .pk-img{position:relative;aspect-ratio:4/3;background:var(--ink);overflow:hidden}
+#ens .pk-img img{width:100%;height:100%;object-fit:cover;display:block}
+#ens .pk-badge{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:4px 10px}
+#ens .pk-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+#ens .pk-body h3{font-size:22px;color:var(--blue-ink)}
+#ens .pk-body p{color:var(--slate);font-size:16px;flex:1}
+#ens .pk-price{font-weight:700;color:var(--ink)}
+#ens .pk-price b{color:var(--orange);font-size:32px;font-weight:800;margin-left:2px}
+#ens .pk-price small{color:var(--slate);font-weight:600}
+#ens .pk .btn{width:100%}
+#ens .pk-link{text-align:center;font-weight:700;color:var(--blue-dk);font-size:15px;padding:4px 0}
+#ens .pk-area{margin-top:22px;text-align:center;color:var(--slate);font-size:15px}
+#ens .pk-area a{color:var(--orange);font-weight:700}
+#ens .s3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#ens .s3-step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+#ens .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:20px;margin-bottom:12px}
+#ens .s3-step h3{font-size:24px;color:var(--blue-ink);margin-bottom:6px}
+#ens .s3-step p{color:var(--slate);font-size:17px}
+#ens .plans2{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto}
+#ens .pl{border:2px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:14px;background:#fff}
+#ens .pl.best{border-color:var(--blue)}
+#ens .pl-tag{font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+#ens .pl h3{font-size:30px;color:var(--blue-ink)}
+#ens .pl-price{font-size:44px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+#ens .pl-price small{font-size:17px;color:var(--slate);font-weight:600;margin-left:4px}
+#ens .pl ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
+#ens .pl li{padding-left:28px;position:relative;color:var(--ink);font-size:16px}
+#ens .pl li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+#ens .pl .btn{width:100%}
+#ens .pl-note{max-width:900px;margin:18px auto 0;text-align:center;color:var(--slate);font-size:15px}
+#ens .after{max-width:900px;margin:40px auto 0;text-align:center}
+#ens .after h3{font-size:24px;color:var(--blue-ink);margin-bottom:18px}
+#ens .after-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#ens .after-row>div{background:var(--sky);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px}
+#ens .after-row .n{margin-bottom:6px}
+#ens .after-row b{color:var(--ink);font-size:17px}
+#ens .after p{margin-top:18px;color:var(--slate)}
+#ens .after p a{color:var(--blue-dk);font-weight:700}
+#ens .res-simple{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-radius:26px;padding:30px 36px}
+#ens .res-simple h2{font-size:32px;color:var(--blue-ink)}
+#ens .res-simple p{color:var(--slate)}
+#ens .res-nums{display:flex;gap:36px}
+#ens .res-nums strong{display:block;font-size:44px;font-weight:800;color:var(--orange);line-height:1}
+#ens .res-nums span{color:var(--slate);font-weight:600}
+@media (max-width:1000px){#ens .pick-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  #ens .pick-grid,#ens .s3,#ens .plans2,#ens .after-row{grid-template-columns:1fr}
+  #ens .top-call{display:inline-flex;padding:10px 14px}
+  #ens .top-actions{gap:6px}
+  #ens .top-actions .top-cta{padding:10px 14px}
+}
+@media (max-width:420px){
+  #ens .top .logo span{display:none}
+  #ens .pk-img{aspect-ratio:16/9}
+  #ens .res-simple{padding:24px}
+  #ens .res-simple .btn{width:100%}
+}
+</style>
 <style>
 #ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
 #ensIntro.go{transform:translateY(-100%)}
@@ -578,16 +640,16 @@
   <div class="wrap">
     <a class="logo" href="/"><img src="img/enet-mark.png" alt="" width="500" height="500"><span>eNet Social Media</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#work">Our work</a>
-      <a href="#how">How it works</a>
-      <a href="#plans">Plans</a>
-      <a href="/results">Results</a>
-      <a href="/tours#photos">Photography</a>
-      <a href="/tours">3D tours</a>
+      <a href="#social">Social media</a>
+      <a href="/tours#photos">Photos</a>
       <a href="/drone">Drone</a>
+      <a href="/tours">3D tours</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/results">Results</a>
       <a class="btn btn-blue" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
     </nav>
     <div class="top-actions">
+      <a class="btn btn-line top-call" href="tel:+16102356911">Call</a>
       <a class="btn btn-blue top-cta" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
@@ -597,16 +659,16 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1><span>Professional content.</span> <span class="hl">Proven systems.</span> <span>Real leads.</span></h1>
-      <p class="hero-sub">Social media and Meta ads for local businesses. We script, film, edit and post your content, run your ads, and text back every lead the moment it comes in.</p>
+      <h1><span>We run your social media.</span> <span class="hl">You run your business.</span></h1>
+      <p class="hero-sub">We also shoot photos, drone video and 3D tours. Pick what you need, pay online, and we get started.</p>
       <div class="cta-row">
-        <a class="btn btn-line" href="#how">How it works</a>
-        <a class="btn btn-blue" href="#plans">See plans and pricing</a>
+        <a class="btn btn-blue" href="#pick">See prices</a>
+        <a class="btn btn-line" href="tel:+16102356911">Call 610-235-6911</a>
       </div>
       <div class="proof">
-        <div><strong>Since 1992</strong>West Chester, PA</div>
         <div><strong>5 stars</strong>340+ Google reviews</div>
-        <div><strong>No contracts</strong>Month to month</div>
+        <div><strong>Since 1992</strong>West Chester, PA</div>
+        <div><strong>No contract</strong>Stop anytime</div>
       </div>
     </div>
     <div class="reels" aria-label="Recent client videos">
@@ -623,154 +685,106 @@
   </div>
 </div>
 
+<section class="pad" id="pick">
+  <div class="wrap">
+    <div class="head"><h2>What do you need?</h2><p>Pick one. Every price is right here.</p></div>
+    <div class="pick-grid">
+      <div class="pk">
+        <div class="pk-img"><img src="media/CCKAB_Stanton.webp" alt="A video we made for a kitchen remodeler" loading="lazy"></div>
+        <div class="pk-body"><h3>Social media</h3><p>We make your posts and videos, post them, and run your ads.</p><div class="pk-price">From <b>$720</b><small>/month</small></div><a class="btn btn-blue" href="#pricing">See the 2 plans</a></div>
+      </div>
+      <div class="pk">
+        <div class="pk-img"><img src="img/realestate/kitchen-sm.webp" alt="Professional photo of a kitchen" loading="lazy"></div>
+        <div class="pk-body"><h3>Professional photos</h3><p>Every room, shot and edited. Ready to post.</p><div class="pk-price"><b>$500</b></div><a class="btn btn-blue" href="https://buy.stripe.com/00wfZh5dF7u5gnNfkU1ZS08">Buy now</a><a class="pk-link" href="/tours#photos">See photos first</a></div>
+      </div>
+      <div class="pk">
+        <div class="pk-img"><img src="https://photos.giraffe360.com/enet-social/a1fbe19a797141a198362cc4bf8f40b4/CAM06386G6-PR0039-STILL001-thumbnail-h750-70.jpg" alt="A new home we shot for a 3D tour" loading="lazy"><span class="pk-badge">3D</span></div>
+        <div class="pk-body"><h3>Photos + 3D tour</h3><p>Photos, plus a tour people can walk through online.</p><div class="pk-price"><b>$850</b></div><a class="btn btn-blue" href="https://buy.stripe.com/fZu9AT5dF8y90oP1u41ZS09">Buy now</a><a class="pk-link" href="/tours">Try a tour first</a></div>
+      </div>
+      <div class="pk">
+        <div class="pk-img"><img src="img/drone/demichele-pool-sm.webp" alt="Drone photo of a backyard pool" loading="lazy"></div>
+        <div class="pk-body"><h3>Drone</h3><p>Photos and video from the sky.</p><div class="pk-price">From <b>$350</b></div><a class="btn btn-blue" href="tel:+16102356911">Call for a price</a><a class="pk-link" href="/drone">See drone videos</a></div>
+      </div>
+    </div>
+    <p class="pk-area"><b>Photos, 3D tours and drone:</b> Chester County and the Greater Philadelphia area. Farther away? <a href="tel:+16102356911">Call us first.</a></p>
+  </div>
+</section>
+
+<section class="pad sky" id="social">
+  <div class="wrap">
+    <div class="head"><h2>How social media works</h2><p>3 steps. Every month.</p></div>
+    <div class="s3">
+      <div class="s3-step"><span class="n">1</span><h3>We plan it</h3><p>We tell you exactly what to film.</p></div>
+      <div class="s3-step"><span class="n">2</span><h3>You say OK</h3><p>Look it over. Tap approve.</p></div>
+      <div class="s3-step"><span class="n">3</span><h3>We do the rest</h3><p>We post. We run the ads. We send you the leads.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="pricing">
+  <div class="wrap">
+    <div class="head"><h2>Pick a social media plan</h2><p>The only difference is who films.</p></div>
+    <div class="plans2">
+      <div class="pl">
+        <div class="pl-tag">Option A</div>
+        <h3>You film</h3>
+        <div class="pl-price">$720<small>/month</small></div>
+        <ul>
+          <li>You film on your phone. We tell you what to shoot.</li>
+          <li>We edit, write the captions and post</li>
+          <li>12 posts a month</li>
+          <li>We run your Facebook and Instagram ads</li>
+          <li>Every lead gets a text back right away</li>
+        </ul>
+        <a class="btn btn-line" href="https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04">Buy Option A</a>
+      </div>
+      <div class="pl best">
+        <div class="pl-tag">Option B &middot; Easiest</div>
+        <h3>We film</h3>
+        <div class="pl-price">$1,280<small>/month</small></div>
+        <ul>
+          <li>We come to you and film once a month</li>
+          <li>We edit, write the captions and post</li>
+          <li>22 posts a month</li>
+          <li>We run your Facebook and Instagram ads</li>
+          <li>Every lead gets a text back right away</li>
+        </ul>
+        <a class="btn btn-blue" href="https://buy.stripe.com/7sY5kDdKb6q1gnNegQ1ZS06">Buy Option B</a>
+      </div>
+    </div>
+    <p class="pl-note">Pay each month. No contract. Ad money is separate and goes straight to Facebook. Social media works anywhere. Filming (Option B) is in Chester County and the Greater Philadelphia area.</p>
+    <div class="after">
+      <h3>What happens after you pay?</h3>
+      <div class="after-row">
+        <div><span class="n">1</span><b>You pay online</b></div>
+        <div><span class="n">2</span><b>You pick a time on our calendar</b></div>
+        <div><span class="n">3</span><b>We get started</b></div>
+      </div>
+      <p>Not sure which one? <a href="tel:+16102356911">Call 610-235-6911</a> or <a href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">book a call</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad sky" id="work">
   <div class="wrap">
-    <div class="head">
-      <h2>See what we make for businesses like yours</h2>
-      <p>Tap any video to watch it.</p>
-    </div>
+    <div class="head"><h2>Videos we made</h2><p>Tap one to watch.</p></div>
     <div class="tabs" role="tablist" aria-label="Industries" id="tabs"></div>
     <div id="shelves"></div>
   </div>
 </section>
 
-<section class="pad" id="how">
+<section class="pad" id="results">
   <div class="wrap">
-    <div class="head">
-      <h2>How a month with us works</h2>
-      <p>Every month, the same simple routine. Want us to film? Pick Option B below.</p>
-    </div>
-    <div class="mode-panel">
-      <div class="month">
-        <div class="step sky"><div class="who">We do it</div><div class="when">1</div><h3>We script it</h3><p>Scripts and a shot list, sent to you.</p></div>
-        <div class="step sky"><div class="who">You or us</div><div class="when">2</div><h3>You or we film</h3><p>Shoot on your phone, or our crew comes to you.</p></div>
-        <div class="step sky yours"><div class="who">Your part</div><div class="when">3</div><h3>You approve</h3><p>One tap in your content calendar.</p></div>
-        <div class="step sky"><div class="who">We do it</div><div class="when">4</div><h3>We handle the rest</h3><ul class="step-list"><li>We post</li><li>We run the ads</li><li>We send you the leads</li></ul></div>
-      </div>
-    </div>
-
-    <div class="promises">
-      <div class="promise"><h3>Every lead gets answered</h3><p>Your custom CRM texts and emails each new lead instantly, follows up, and alerts your team to call.</p></div>
-      <div class="promise"><h3>No setup fees</h3><p>Month one includes profile cleanup, brand kit and post templates, ad account and Meta Pixel, lead form, and CRM build.</p></div>
-      <div class="promise"><h3>Your ad money goes straight to Meta</h3><p>We never bill, hold or mark up ad spend. No contracts, cancel with 30 days notice.</p></div>
+    <div class="res-simple">
+      <div><h2>Real results</h2><p>One client's ads, one campaign:</p></div>
+      <div class="res-nums"><div><strong>115</strong><span>leads</span></div><div><strong>$11</strong><span>per lead</span></div></div>
+      <a class="btn btn-line" href="/results">See the proof</a>
     </div>
   </div>
 </section>
 
-<section class="pad sky" id="plans">
+<section class="pad sky" id="reviews">
   <div class="wrap">
-    <div class="head">
-      <h2>Pick who films. We do the rest.</h2>
-      <p>Two simple options. Same scripts, editing, posting, ads and lead follow up. The only difference is who holds the camera.</p>
-    </div>
-    <div class="vol" role="group" aria-label="Posts per month">
-      <button type="button" class="vol-b" data-v="a" aria-pressed="true">12 posts a month</button>
-      <button type="button" class="vol-b" data-v="b" aria-pressed="false">22 posts a month</button>
-    </div>
-    <div class="opts">
-      <div class="opt">
-        <div class="opt-tag">Option A</div>
-        <h3>You film</h3>
-        <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
-        <div class="opt-sub">Everything below included</div>
-        <div class="opt-you">Your part: film on your phone and approve</div>
-        <details class="opt-more" open><summary>See everything included</summary>
-        <ul>
-          <li>We write your scripts and shot list</li>
-          <li>You film on your phone and upload</li>
-          <li>We edit, write captions and post</li>
-          <li class="v-posts">12 posts a month (9 photos, 3 videos)</li>
-          <li class="v-ads">1 Meta ad campaign a month</li>
-          <li>Every lead gets an instant text and email</li>
-          <li>Monthly results report</li>
-        </ul>
-        </details>
-        <a class="btn btn-line opt-go" href="https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04" data-a="https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04" data-b="https://buy.stripe.com/7sY5kDdKb6q1gnNegQ1ZS06" target="_blank" rel="noopener">Start Option A</a>
-      </div>
-      <div class="opt best">
-        <div class="opt-tag">Option B &middot; Most hands-off</div>
-        <h3>We film</h3>
-        <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
-        <div class="opt-sub">+ shoot day from $480 (3 to 4 hours at $160/hour, plus drive time)</div>
-        <div class="opt-you">Your part: just approve</div>
-        <details class="opt-more" open><summary>See everything included</summary>
-        <ul>
-          <li>We write your scripts and plan every shot</li>
-          <li>Our crew films on site</li>
-          <li>We edit, write captions and post</li>
-          <li class="v-posts">12 posts a month (9 photos, 3 videos)</li>
-          <li class="v-ads">1 Meta ad campaign a month</li>
-          <li>Every lead gets an instant text and email</li>
-          <li>Monthly results report</li>
-        </ul>
-        </details>
-        <a class="btn btn-blue" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Start Option B</a>
-      </div>
-    </div>
-    <p class="opt-note">Ad spend is separate and paid directly to Meta. Filming covers Chester and Delaware County. No contracts, month to month.</p>
-    <div class="else">
-      <h3>Looking for something else?</h3>
-      <a class="btn btn-blue" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
-    </div>
-    <details class="print">
-      <summary>The small print</summary>
-      <ul>
-        <li>Comments and messages are checked weekly, and anything important is flagged to you.</li>
-        <li>Each post or video includes 2 rounds of revisions. Additional revisions are billed at $160/hour.</li>
-        <li>If footage doesn't arrive by the 15th, that month's videos are made from photos, earlier footage and graphics.</li>
-        <li>Filming within Chester and Delaware County. Drive time is billed in addition.</li>
-        <li>Billed monthly in advance. Month to month, 30 days notice to cancel.</li>
-      </ul>
-    </details>
-  </div>
-</section>
-
-<section class="pad results" id="results">
-  <div class="wrap">
-    <div class="head"><span class="kick">Results</span><h2>Proof, not promises.</h2><p>Real numbers from one of our clients' Meta lead campaigns, straight from Ads Manager.</p></div>
-    <div class="res-card">
-      <div class="res-top"><div><b>Meta lead ads, 1 campaign</b></div><span class="res-tag">Real client account</span></div>
-      <div class="res-stats">
-        <div class="res-big"><strong>115</strong><span>leads</span></div>
-        <div class="res-big"><strong>$11.34</strong><span>per lead</span></div>
-        <div><strong>$1,304</strong><span>total ad spend</span></div>
-        <div><strong>114,823</strong><span>impressions</span></div>
-        <div><strong>28,202</strong><span>people reached</span></div>
-      </div>
-      <figure class="res-shot"><img src="img/results/meta-leads-2026.webp" alt="Meta Ads Manager: 115 leads at $11.34 per lead, $1,304.15 spent, 114,823 impressions, 28,202 reach" loading="lazy" width="1778" height="448"><figcaption>Screenshot from Meta Ads Manager</figcaption></figure>
-    </div>
-    <p class="res-more"><a href="/results">See all results</a></p>
-    <div class="res-how">
-      <div><h3>Leads you can call</h3><p>Every lead lands in your CRM with a name and phone number, and gets an instant text back.</p></div>
-      <div><h3>Tested every week</h3><p>We swap creative and audiences that aren't working and put more behind what is.</p></div>
-      <div><h3>Your account, full visibility</h3><p>The ad account is yours. See every dollar and every lead, any time.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="pad sky leads">
-  <div class="wrap">
-    <div>
-      <h2>A lead comes in at 9pm. It gets a reply at 9pm.</h2>
-      <p>Every plan includes a custom CRM built for your leads. New leads get an instant text and email, automatic follow up, and your team gets an alert to call.</p>
-      <p>Most social media agencies stop at the post. We make sure the people who respond actually hear back.</p>
-      <a class="btn btn-blue" href="#plans" style="margin-top:12px">Compare plans</a>
-    </div>
-    <div class="phone" aria-label="Example of an instant lead reply">
-      <div class="who">New lead from Facebook</div>
-      <div class="sub">Kitchen remodel inquiry</div>
-      <div class="bubble them">Hi, saw your kitchen video. Do you do quotes in Malvern?</div>
-      <div class="stamp">9:02 PM</div>
-      <div class="bubble us">Hi Sarah, thanks for reaching out! Yes, we cover Malvern. When is a good time for a quick call this week?</div>
-      <div class="stamp">9:02 PM</div>
-      <div class="alert"><b>Team alert:</b> New lead, Sarah K., kitchen remodel, Malvern. Call tomorrow morning.</div>
-    </div>
-  </div>
-</section>
-
-<section class="pad" id="reviews">
-  <div class="wrap">
-    <div class="head"><h2>What owners say</h2></div>
     <div class="quotes">
       <blockquote class="big">
         <div class="q-stars"><svg class="g-logo" viewBox="0 0 48 48" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span aria-label="5 out of 5 stars">★★★★★</span></div>
@@ -785,34 +799,12 @@
 <section class="pad final">
   <div class="wrap">
     <div class="final-card">
-      <h2>Let's get your business posting this month</h2>
-      <p>Start a plan online in two minutes, or book a call and we'll put together exactly what you need.</p>
+      <h2>Questions? Just call.</h2>
+      <p>Talk to a real person in West Chester.</p>
       <div class="cta-row">
-        <a class="btn btn-blue" href="#plans">Start a plan</a>
+        <a class="btn btn-blue" href="tel:+16102356911">Call 610-235-6911</a>
         <a class="btn btn-line" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="other" id="other">
-  <div class="wrap">
-    <div class="head"><span class="kick">Other services</span><h2>Photography, 3D tours and drone</h2><p>Need more than social media? We also shoot your space, inside and out.</p></div>
-    <p class="area"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><b>Serving Chester County and the Greater Philadelphia area.</b> Outside that area? Please <a href="tel:+16102356911">call 610-235-6911</a> before you book.</span></p>
-    <p class="swipe-hint">Swipe to see all three &rarr;</p>
-    <div class="svc-grid">
-      <a class="svc" href="/tours#photos">
-        <div class="svc-img"><img src="img/birdie/whole-venue-sm.webp" alt="Professional photo of Birdie Time Golf Co." loading="lazy"></div>
-        <div class="svc-body"><h3>Professional photography</h3><p>Every room, edited and ready for your website, listings and social media.</p><div class="svc-price">Starting at <b>$500</b></div><div class="svc-area">Chester County and Greater Philadelphia</div><span class="svc-go">See the photos</span></div>
-      </a>
-      <a class="svc" href="/tours">
-        <div class="svc-img"><img src="img/birdie/lounge-bar-sm.webp" alt="Birdie Time Golf Co. lounge, from the 3D tour" loading="lazy"><span class="svc-badge">3D</span></div>
-        <div class="svc-body"><h3>3D virtual tours</h3><p>Let customers walk through before they call. Includes photos, a floor plan and a walkthrough video.</p><div class="svc-price">Starting at <b>$850</b></div><div class="svc-area">Chester County and Greater Philadelphia</div><span class="svc-go">Walk through a tour</span></div>
-      </a>
-      <a class="svc" href="/drone">
-        <div class="svc-img"><img src="img/drone/demichele-pool-sm.webp" alt="Drone photo of a backyard pool" loading="lazy"></div>
-        <div class="svc-body"><h3>Drone photography</h3><p>Aerial photos and video of your property, project or business.</p><div class="svc-price">Starting at <b>$350</b></div><div class="svc-area">Chester County and Greater Philadelphia</div><span class="svc-go">Learn more</span></div>
-      </a>
     </div>
   </div>
 </section>
@@ -821,7 +813,7 @@
   <div class="wrap">
     <div>
       <a class="logo" href="/"><img src="img/enet-mark.png" alt="" width="500" height="500"><span>eNet Social Media</span></a>
-      <p>Social media, video and Meta ads for local businesses. Part of eNet Web Services.</p>
+      <p>Social media, photos, drone and 3D tours for local businesses. Part of eNet Web Services.</p>
     </div>
     <div>
       <h4>Visit or call</h4>
@@ -829,7 +821,7 @@
     </div>
     <div>
       <h4>Pages</h4>
-      <ul><li><a href="/#work">Our work</a></li><li><a href="/#plans">Plans</a></li><li><a href="/results">Results</a></li><li><a href="/tours#photos">Photography</a></li><li><a href="/tours">3D tours</a></li><li><a href="/drone">Drone</a></li><li><a href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a></li></ul>
+      <ul><li><a href="/#social">Social media</a></li><li><a href="/tours#photos">Photos</a></li><li><a href="/drone">Drone</a></li><li><a href="/tours">3D tours</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/results">Results</a></li></ul>
     </div>
     <div class="legal">© 2026 eNet Social Media. All rights reserved.</div>
   </div>
