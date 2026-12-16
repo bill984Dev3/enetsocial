@@ -860,7 +860,7 @@
   var meta={};
   WORK.forEach(function(g){g.vids.forEach(function(v){if(v.k) meta[v.k]=v})});
   function reel(k){var v=meta[k];return '<button class="reel" type="button" data-key="'+esc(v.c+"|"+v.t)+'"><video src="'+SRC[k]+'" poster="'+LOCAL[k].p+'" muted loop playsinline autoplay preload="auto"></video><span class="tag"><b>'+esc(v.c)+'</b>'+esc(v.t)+'</span></button>'}
-  var a=["DeMichele_Backyard","Judge_Mobile_Wash_-_Meta_Ad","DAmico_Living_Will"], b=["Trevdan_New_Location","Sagets_-_Welcome_to_Sagets","JSR_Car_Detail"];
+  var a=["CCKAB_Stanton","HBA_Open_Door","DAmico_Living_Will"], b=["Trevdan_New_Location","Sagets_-_Welcome_to_Sagets","JSR_Car_Detail"];
   document.getElementById("reelA").innerHTML=a.concat(a).map(reel).join("");
   document.getElementById("reelB").innerHTML=b.concat(b).map(reel).join("");
   document.querySelectorAll(".reel video").forEach(function(v){var p=v.play(); if(p&&p.catch)p.catch(function(){})});
