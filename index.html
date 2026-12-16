@@ -423,6 +423,9 @@
 #ens .mode{font:700 15px var(--f);border:0;background:none;color:var(--slate);padding:11px 22px;border-radius:999px;cursor:pointer}
 #ens .mode[aria-selected="true"]{background:var(--blue);color:#fff}
 #ens .mode-panel[hidden]{display:none}
+#ens .mode-panel .month{grid-template-columns:repeat(6,1fr);gap:12px}
+@media (max-width:1100px){#ens .mode-panel .month{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){#ens .mode-panel .month{grid-template-columns:1fr 1fr}}
 #ens .mode-lead{font-size:18px;color:var(--slate);margin-bottom:22px;max-width:720px}
 #ens .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:22px;margin-bottom:8px}
 #ens .cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
@@ -541,20 +544,24 @@
     <div class="mode-panel" id="m-you" role="tabpanel">
       <p class="mode-lead">Included in every plan. You shoot on your phone, we handle everything else.</p>
       <div class="month">
-        <div class="step sky"><div class="when">1st</div><h3>Scripts arrive</h3><p>Exact filming instructions: what to film, framing, angles, lighting and phone settings.</p></div>
-        <div class="step sky"><div class="when">15th</div><h3>You upload</h3><p>Send us your videos and photos from your phone.</p></div>
-        <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Every post sits in your content calendar until you approve it.</p></div>
-        <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We edit, write captions, post, run your Meta ads and send a monthly results report.</p></div>
+        <div class="step sky"><div class="when">1</div><h3>We script it</h3><p>We write your scripts and shot list and send them to you.</p></div>
+        <div class="step sky"><div class="when">2</div><h3>You film and upload</h3><p>Shoot on your phone using our instructions, then upload by the 15th.</p></div>
+        <div class="step sky"><div class="when">3</div><h3>You approve</h3><p>Every edited post waits in your content calendar until you approve it.</p></div>
+        <div class="step sky"><div class="when">4</div><h3>We post</h3><p>We publish to Facebook, Instagram and TikTok with captions.</p></div>
+        <div class="step sky"><div class="when">5</div><h3>We run ads</h3><p>We take your Meta ads live and send a monthly results report.</p></div>
+        <div class="step sky"><div class="when">6</div><h3>You get leads</h3><p>Your CRM texts and emails every new lead instantly and alerts your team.</p></div>
       </div>
     </div>
 
     <div class="mode-panel" id="m-we" role="tabpanel" hidden>
       <p class="mode-lead">Add a filming project to either plan. $160/hour, most projects run 3 to 4 hours ($480 to $640) plus drive time.</p>
       <div class="month">
-        <div class="step sky"><div class="when">Plan</div><h3>We script it</h3><p>We write the scripts and plan every shot with you before shoot day.</p></div>
-        <div class="step sky"><div class="when">Shoot</div><h3>We film on site</h3><p>Our team comes to you in Chester or Delaware County and films everything.</p></div>
-        <div class="step sky"><div class="when">Review</div><h3>You approve</h3><p>Edited videos land in your content calendar for approval, with 2 rounds of revisions.</p></div>
-        <div class="step sky"><div class="when">Live</div><h3>We post and run ads</h3><p>We post, run your Meta ads and send a monthly results report.</p></div>
+        <div class="step sky"><div class="when">1</div><h3>We script it</h3><p>We write your scripts and shot list and send them to you.</p></div>
+        <div class="step sky"><div class="when">2</div><h3>We film it</h3><p>Our team comes to you in Chester or Delaware County and films everything.</p></div>
+        <div class="step sky"><div class="when">3</div><h3>You approve</h3><p>Every edited post waits in your content calendar until you approve it.</p></div>
+        <div class="step sky"><div class="when">4</div><h3>We post</h3><p>We publish to Facebook, Instagram and TikTok with captions.</p></div>
+        <div class="step sky"><div class="when">5</div><h3>We run ads</h3><p>We take your Meta ads live and send a monthly results report.</p></div>
+        <div class="step sky"><div class="when">6</div><h3>You get leads</h3><p>Your CRM texts and emails every new lead instantly and alerts your team.</p></div>
       </div>
     </div>
 
