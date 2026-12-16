@@ -422,6 +422,12 @@
 #ens .mode-tabs{display:inline-flex;gap:6px;background:var(--sky);border-radius:999px;padding:6px;margin-bottom:26px;flex-wrap:wrap}
 #ens .mode{font:700 15px var(--f);border:0;background:none;color:var(--slate);padding:11px 22px;border-radius:999px;cursor:pointer}
 #ens .mode[aria-selected="true"]{background:var(--blue);color:#fff}
+#ens .step .who{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dk);background:#fff;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+#ens .mode-panel .step{background:var(--sky)}
+#ens .step.yours{background:#FFF3E8;box-shadow:inset 0 0 0 2px #F7941D}
+#ens .step.yours .who{color:#B85A0F}
+#ens .step.yours .when{color:#F26A1B}
+#ens .mode-lead b{color:var(--ink)}
 #ens .mode-panel[hidden]{display:none}
 #ens .mode-panel .month{grid-template-columns:repeat(6,1fr);gap:12px}
 @media (max-width:1100px){#ens .mode-panel .month{grid-template-columns:repeat(3,1fr)}}
@@ -533,7 +539,7 @@
   <div class="wrap">
     <div class="head">
       <h2>How a month with us works</h2>
-      <p>Pick how you want your content made. Either way, we do the rest.</p>
+      <p>Pick who films. Either way, we take the work off your plate.</p>
     </div>
     <div class="mode-tabs" role="tablist" aria-label="Who films">
       <button class="mode" role="tab" type="button" aria-selected="true" aria-controls="m-you">You film</button>
@@ -542,26 +548,26 @@
     </div>
 
     <div class="mode-panel" id="m-you" role="tabpanel">
-      <p class="mode-lead">Included in every plan. You shoot on your phone, we handle everything else.</p>
+      <p class="mode-lead"><b>Your part: film on your phone and approve.</b> We handle everything else. Included in every plan.</p>
       <div class="month">
-        <div class="step sky"><div class="when">1</div><h3>We script it</h3><p>We write your scripts and shot list and send them to you.</p></div>
-        <div class="step sky"><div class="when">2</div><h3>You film and upload</h3><p>Shoot on your phone using our instructions, then upload by the 15th.</p></div>
-        <div class="step sky"><div class="when">3</div><h3>You approve</h3><p>Every edited post waits in your content calendar until you approve it.</p></div>
-        <div class="step sky"><div class="when">4</div><h3>We post</h3><p>We publish to Facebook, Instagram and TikTok with captions.</p></div>
-        <div class="step sky"><div class="when">5</div><h3>We run ads</h3><p>We take your Meta ads live and send a monthly results report.</p></div>
-        <div class="step sky"><div class="when">6</div><h3>You get leads</h3><p>Your CRM texts and emails every new lead instantly and alerts your team.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">1</div><h3>We script it</h3><p>Scripts and a shot list, sent to you.</p></div>
+        <div class="step sky yours"><div class="who">Your part</div><div class="when">2</div><h3>You film it</h3><p>Shoot on your phone, upload by the 15th.</p></div>
+        <div class="step sky yours"><div class="who">Your part</div><div class="when">3</div><h3>You approve</h3><p>One tap in your content calendar.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">4</div><h3>We post</h3><p>Facebook, Instagram and TikTok.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">5</div><h3>We run ads</h3><p>Meta ads, set up and managed.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">6</div><h3>Leads come in</h3><p>Every lead gets an instant text back.</p></div>
       </div>
     </div>
 
     <div class="mode-panel" id="m-we" role="tabpanel" hidden>
-      <p class="mode-lead">Add a filming project to either plan. $160/hour, most projects run 3 to 4 hours ($480 to $640) plus drive time.</p>
+      <p class="mode-lead"><b>Your part: just approve.</b> Our team films for you. $160/hour, most shoots $480 to $640 plus drive time.</p>
       <div class="month">
-        <div class="step sky"><div class="when">1</div><h3>We script it</h3><p>We write your scripts and shot list and send them to you.</p></div>
-        <div class="step sky"><div class="when">2</div><h3>We film it</h3><p>Our team comes to you in Chester or Delaware County and films everything.</p></div>
-        <div class="step sky"><div class="when">3</div><h3>You approve</h3><p>Every edited post waits in your content calendar until you approve it.</p></div>
-        <div class="step sky"><div class="when">4</div><h3>We post</h3><p>We publish to Facebook, Instagram and TikTok with captions.</p></div>
-        <div class="step sky"><div class="when">5</div><h3>We run ads</h3><p>We take your Meta ads live and send a monthly results report.</p></div>
-        <div class="step sky"><div class="when">6</div><h3>You get leads</h3><p>Your CRM texts and emails every new lead instantly and alerts your team.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">1</div><h3>We script it</h3><p>Scripts and a shot list, sent to you.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">2</div><h3>We film it</h3><p>Our crew shoots on site, you just show up.</p></div>
+        <div class="step sky yours"><div class="who">Your part</div><div class="when">3</div><h3>You approve</h3><p>One tap in your content calendar.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">4</div><h3>We post</h3><p>Facebook, Instagram and TikTok.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">5</div><h3>We run ads</h3><p>Meta ads, set up and managed.</p></div>
+        <div class="step sky"><div class="who">We do it</div><div class="when">6</div><h3>Leads come in</h3><p>Every lead gets an instant text back.</p></div>
       </div>
     </div>
 
@@ -570,14 +576,11 @@
         <table class="cmp">
           <thead><tr><th></th><th>You film</th><th>We film</th></tr></thead>
           <tbody>
-            <tr><th>Who shoots</th><td data-l="You film">You, on your phone</td><td data-l="We film">Our team, on site</td></tr>
-            <tr><th>Cost</th><td data-l="You film">Included in Plan A and Plan B</td><td data-l="We film">$160/hour per project, usually $480 to $640, plus drive time</td></tr>
-            <tr><th>Scripts and shot list</th><td data-l="You film">We write them</td><td data-l="We film">We write them</td></tr>
-            <tr><th>Footage</th><td data-l="You film">You upload by the 15th</td><td data-l="We film">We schedule a shoot day with you</td></tr>
-            <tr><th>Editing, captions, posting</th><td data-l="You film">Included</td><td data-l="We film">Included</td></tr>
-            <tr><th>Meta ads and lead follow up</th><td data-l="You film">Included</td><td data-l="We film">Included</td></tr>
-            <tr><th>Where</th><td data-l="You film">Anywhere</td><td data-l="We film">Chester and Delaware County</td></tr>
-            <tr><th>Best for</th><td data-l="You film">Everyday content from your jobs, shop or team</td><td data-l="We film">Polished reels, launches, new locations and big projects</td></tr>
+            <tr><th>Who films</th><td data-l="You film">You, on your phone</td><td data-l="We film">Our crew, on site</td></tr>
+            <tr><th>Your part</th><td data-l="You film">Film, upload, approve</td><td data-l="We film">Just approve</td></tr>
+            <tr><th>Cost</th><td data-l="You film">Included in your plan</td><td data-l="We film">$160/hour, usually $480 to $640 plus drive time</td></tr>
+            <tr><th>Scripts, editing, posting, ads and leads</th><td data-l="You film">Included</td><td data-l="We film">Included</td></tr>
+            <tr><th>Best for</th><td data-l="You film">Everyday content from your jobs and team</td><td data-l="We film">Polished reels, launches and big projects</td></tr>
           </tbody>
         </table>
       </div>
