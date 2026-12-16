@@ -425,6 +425,22 @@
   #ens .res-simple{padding:24px}
   #ens .res-simple .btn{width:100%}
 }
+
+#ens .pk-body{display:grid;grid-template-rows:auto 1fr auto auto auto;gap:10px}
+#ens .s3-step ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+#ens .s3-step li{position:relative;padding-left:26px;color:var(--ink);font-size:17px}
+#ens .s3-step li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+#ens .rv-wrap{position:relative}
+#ens .rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 10px}
+#ens .rv-track::-webkit-scrollbar{display:none}
+#ens .rv{scroll-snap-align:start;margin:0;max-width:none;display:flex;flex-direction:column}
+#ens .rv p{flex:1;font-size:21px}
+#ens .rv-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue-ink);font-size:30px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 6px 18px rgba(14,34,64,.12)}
+#ens .rv-nav.prev{left:-22px}#ens .rv-nav.next{right:-22px}
+#ens .rv-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 22px}
+#ens .rv-dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);padding:0;cursor:pointer}
+#ens .rv-dots button[aria-current=true]{background:var(--blue)}
+@media (max-width:760px){#ens .rv-track{grid-auto-columns:88%}#ens .rv-nav{display:none}}
 </style>
 <style>
 #ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
@@ -690,8 +706,8 @@
     <div class="head"><h2>What do you need?</h2><p>Pick one. Every price is right here.</p></div>
     <div class="pick-grid">
       <div class="pk">
-        <div class="pk-img"><img src="media/CCKAB_Stanton.webp" alt="A video we made for a kitchen remodeler" loading="lazy"></div>
-        <div class="pk-body"><h3>Social media</h3><p>We make your posts and videos, post them, and run your ads.</p><div class="pk-price">From <b>$720</b><small>/month</small></div><a class="btn btn-blue" href="#pricing">See the 2 plans</a></div>
+        <div class="pk-img"><img src="img/social-reels.webp" alt="Social media videos we made for local businesses" loading="lazy"></div>
+        <div class="pk-body"><h3>Social media</h3><p>We make your posts and videos and run your ads.</p><div class="pk-price">From <b>$720</b><small>/month</small></div><a class="btn btn-blue" href="#pricing">See the 2 plans</a><a class="pk-link" href="#work">See videos we made</a></div>
       </div>
       <div class="pk">
         <div class="pk-img"><img src="img/realestate/kitchen-sm.webp" alt="Professional photo of a kitchen" loading="lazy"></div>
@@ -714,9 +730,9 @@
   <div class="wrap">
     <div class="head"><h2>How social media works</h2><p>3 steps. Every month.</p></div>
     <div class="s3">
-      <div class="s3-step"><span class="n">1</span><h3>We plan it</h3><p>We tell you exactly what to film.</p></div>
-      <div class="s3-step"><span class="n">2</span><h3>You say OK</h3><p>Look it over. Tap approve.</p></div>
-      <div class="s3-step"><span class="n">3</span><h3>We do the rest</h3><p>We post. We run the ads. We send you the leads.</p></div>
+      <div class="s3-step"><span class="n">1</span><h3>We plan it</h3><ul><li>We write the scripts</li><li>We plan every shot</li><li>We tell you what to film, or we film it</li></ul></div>
+      <div class="s3-step"><span class="n">2</span><h3>You approve</h3><ul><li>Look it over</li><li>Tap approve</li></ul></div>
+      <div class="s3-step"><span class="n">3</span><h3>We do the rest</h3><ul><li>We post</li><li>We run the ads</li><li>We send you the leads</li></ul></div>
     </div>
   </div>
 </section>
@@ -785,13 +801,34 @@
 
 <section class="pad sky" id="reviews">
   <div class="wrap">
-    <div class="quotes">
-      <blockquote class="big">
+    <div class="head"><h2>What owners say</h2></div>
+    <div class="rv-wrap">
+      <button class="rv-nav prev" type="button" aria-label="Previous review">&#8249;</button>
+      <div class="rv-track" id="rvTrack">
+      <blockquote class="big rv">
         <div class="q-stars"><svg class="g-logo" viewBox="0 0 48 48" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span aria-label="5 out of 5 stars">★★★★★</span></div>
         <p>The content is consistent, professional, and actually brings in leads. What I like most is that I don't have to think about it.</p>
         <cite>Danny Carr<span>Owner, Carr's Property Maintenance</span></cite>
       </blockquote>
+      <blockquote class="big rv">
+        <div class="q-stars"><svg class="g-logo" viewBox="0 0 48 48" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span aria-label="5 out of 5 stars">★★★★★</span></div>
+        <p>If you ever need anyone to build a website, manage SEO and get your company out there on all of the social media platforms, these are your guys!!</p>
+        <cite>Richard Love<span>Google review</span></cite>
+      </blockquote>
+      <blockquote class="big rv">
+        <div class="q-stars"><svg class="g-logo" viewBox="0 0 48 48" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span aria-label="5 out of 5 stars">★★★★★</span></div>
+        <p>They optimized our advertising budget and have helped us to be seen by more clients via the internet and social media. They are great communicators and explained everything fully along the way.</p>
+        <cite>Nathan E.<span>Google review</span></cite>
+      </blockquote>
+      <blockquote class="big rv">
+        <div class="q-stars"><svg class="g-logo" viewBox="0 0 48 48" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span aria-label="5 out of 5 stars">★★★★★</span></div>
+        <p>Ron, Bill and Joe are awesome. They do what they say, no salesmanship, no gimmicks, and the best pricing around.</p>
+        <cite>Richard Cooper<span>Google review</span></cite>
+      </blockquote>
+      </div>
+      <button class="rv-nav next" type="button" aria-label="Next review">&#8250;</button>
     </div>
+    <div class="rv-dots" id="rvDots"></div>
     <div class="stars"><b>★★★★★</b><span>5 stars from 340+ reviews on Google.</span><a href="https://maps.app.goo.gl/Eu4GhxTCgoMRUpxM7" target="_blank" rel="noopener">Read our reviews</a></div>
   </div>
 </section>
@@ -926,6 +963,17 @@ top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",fu
 </script>
 <script>
 (function(){var mq=window.matchMedia("(max-width:760px)");function set(){document.querySelectorAll("#ens .opt-more").forEach(function(d){if(mq.matches)d.removeAttribute("open");else d.setAttribute("open","")})}set();if(mq.addEventListener)mq.addEventListener("change",set);else mq.addListener(set);})();
+</script>
+<script>
+(function(){var t=document.getElementById("rvTrack");if(!t)return;var cards=[].slice.call(t.children),dots=document.getElementById("rvDots");
+cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Review "+(i+1));b.onclick=function(){t.scrollTo({left:c.offsetLeft-t.offsetLeft,behavior:"smooth"})};dots.appendChild(b)});
+function cur(){var x=t.scrollLeft,best=0,d=1e9;cards.forEach(function(c,i){var dd=Math.abs(c.offsetLeft-t.offsetLeft-x);if(dd<d){d=dd;best=i}});return best}
+function mark(){var k=cur();[].forEach.call(dots.children,function(b,i){b.setAttribute("aria-current",i===k)})}
+t.addEventListener("scroll",function(){clearTimeout(t._m);t._m=setTimeout(mark,80)});mark();
+function go(dir){var k=cur()+dir;if(k<0)k=cards.length-1;if(k>=cards.length||t.scrollLeft+t.clientWidth>=t.scrollWidth-4&&dir>0)k=dir>0&&t.scrollLeft+t.clientWidth>=t.scrollWidth-4?0:k;t.scrollTo({left:cards[k].offsetLeft-t.offsetLeft,behavior:"smooth"})}
+document.querySelector("#ens .rv-nav.prev").onclick=function(){go(-1)};document.querySelector("#ens .rv-nav.next").onclick=function(){go(1)};
+var auto=setInterval(function(){go(1)},6000);t.addEventListener("pointerdown",function(){clearInterval(auto)});
+})();
 </script>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
