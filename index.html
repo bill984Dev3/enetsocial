@@ -205,6 +205,23 @@
 #ens .svc-go:after{content:" \2192"}
 @media (max-width:1000px){#ens .svc-grid{grid-template-columns:1fr 1fr}#ens .svc:last-child{grid-column:1/-1}}
 @media (max-width:760px){#ens .svc-grid{grid-template-columns:1fr}#ens .final-card{padding:40px 22px;border-radius:24px}#ens .other{padding:0 0 64px}}
+#ens .results .kick{color:var(--orange)}
+#ens .res-card{border:2px solid var(--line);border-radius:28px;background:#fff;padding:32px;box-shadow:0 24px 50px rgba(43,91,223,.08)}
+#ens .res-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+#ens .res-top b{display:block;font-size:19px;color:#1A2A8C}#ens .res-top span{color:var(--slate);font-size:15px}
+#ens .res-tag{background:var(--sky);color:var(--blue-dk)!important;font-weight:700;font-size:13px!important;padding:6px 12px;border-radius:999px}
+#ens .res-stats{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr 1fr;gap:14px;margin-bottom:24px}
+#ens .res-stats>div{background:var(--sky-2);border-radius:18px;padding:20px}
+#ens .res-stats strong{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#1A2A8C;line-height:1.1}
+#ens .res-stats span{color:var(--slate);font-size:14px;font-weight:600}
+#ens .res-big{background:#FFF4E6!important}#ens .res-big strong{font-size:44px;color:var(--orange)}
+#ens .res-shot{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#ens .res-shot img{width:100%;height:auto}
+#ens .res-shot figcaption{font-size:13px;color:var(--slate);padding:8px 14px;border-top:1px solid var(--line);background:var(--sky-2)}
+#ens .res-how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;margin-top:40px}
+#ens .res-how h3{font-size:19px;margin-bottom:6px}#ens .res-how p{color:var(--slate);font-size:16px}
+@media (max-width:1000px){#ens .res-stats{grid-template-columns:1fr 1fr 1fr}#ens .res-big{grid-column:span 1}}
+@media (max-width:760px){#ens .res-card{padding:20px;border-radius:22px}#ens .res-stats{grid-template-columns:1fr 1fr}#ens .res-stats>div:last-child{grid-column:1/-1}#ens .res-stats strong{font-size:24px}#ens .res-big strong{font-size:34px}#ens .res-how{grid-template-columns:1fr;gap:20px}#ens .res-shot{overflow-x:auto}#ens .res-shot img{width:640px;max-width:none}}
 #ens .q-stars{display:flex;align-items:center;gap:10px;color:#FBBC04;letter-spacing:3px;font-size:22px;line-height:1;margin-bottom:14px}#ens .g-logo{width:24px;height:24px;flex:none}
 #ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
 #ens .stars a{font-weight:800;color:var(--blue-dk)}
@@ -667,7 +684,29 @@
   </div>
 </section>
 
-<section class="pad leads">
+<section class="pad results" id="results">
+  <div class="wrap">
+    <div class="head"><span class="kick">Results</span><h2>Proof, not promises.</h2><p>Real numbers from one of our clients' Meta lead campaigns, straight from Ads Manager.</p></div>
+    <div class="res-card">
+      <div class="res-top"><div><b>Meta lead ads, 1 campaign</b><span>Mar 1, 2026 to Oct 1, 2026</span></div><span class="res-tag">Real client account</span></div>
+      <div class="res-stats">
+        <div class="res-big"><strong>115</strong><span>leads</span></div>
+        <div class="res-big"><strong>$11.34</strong><span>per lead</span></div>
+        <div><strong>$1,304</strong><span>total ad spend</span></div>
+        <div><strong>114,823</strong><span>impressions</span></div>
+        <div><strong>28,202</strong><span>people reached</span></div>
+      </div>
+      <figure class="res-shot"><img src="img/results/meta-leads-2026.webp" alt="Meta Ads Manager: 115 leads at $11.34 per lead, $1,304.15 spent, 114,823 impressions, 28,202 reach" loading="lazy" width="1778" height="448"><figcaption>Screenshot from Meta Ads Manager</figcaption></figure>
+    </div>
+    <div class="res-how">
+      <div><h3>Leads you can call</h3><p>Every lead lands in your CRM with a name and phone number, and gets an instant text back.</p></div>
+      <div><h3>Tested every week</h3><p>We swap creative and audiences that aren't working and put more behind what is.</p></div>
+      <div><h3>Your account, full visibility</h3><p>The ad account is yours. See every dollar and every lead, any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad sky leads">
   <div class="wrap">
     <div>
       <h2>A lead comes in at 9pm. It gets a reply at 9pm.</h2>
@@ -687,7 +726,7 @@
   </div>
 </section>
 
-<section class="pad sky" id="reviews">
+<section class="pad" id="reviews">
   <div class="wrap">
     <div class="head"><h2>What owners say</h2></div>
     <div class="quotes">
