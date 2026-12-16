@@ -457,6 +457,23 @@
 #ens .logo img{height:30px;width:30px}
 #ens .nav .btn{padding:9px 14px;font-size:14px}
 }
+#ens .vol{display:flex;gap:6px;background:var(--sky);border-radius:999px;padding:6px;width:max-content;margin:0 0 26px}
+#ens .vol-b{font:700 15px var(--f);border:0;background:none;color:var(--slate);padding:11px 22px;border-radius:999px;cursor:pointer}
+#ens .vol-b[aria-pressed="true"]{background:var(--ink);color:#fff}
+#ens .opts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ens .opt{border:2px solid var(--line);border-radius:26px;padding:34px;background:#fff;display:flex;flex-direction:column}
+#ens .opt.best{border-color:var(--blue);background:var(--sky-2);box-shadow:0 24px 50px rgba(66,133,244,.14)}
+#ens .opt-tag{font-weight:700;font-size:14px;color:var(--blue-dk);margin-bottom:2px}
+#ens .opt h3{font-size:32px;margin-bottom:12px}
+#ens .opt-price{font-weight:800;font-size:56px;letter-spacing:-.035em;line-height:1}
+#ens .opt-price small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--slate)}
+#ens .opt-sub{font-size:14px;color:var(--slate);margin:10px 0 18px;min-height:42px}
+#ens .opt-you{background:#FFF3E8;border:1.5px solid #F7941D;color:#8A4410;font-weight:700;font-size:15px;border-radius:14px;padding:10px 14px;margin-bottom:20px}
+#ens .opt ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;flex:1}
+#ens .opt li{padding-left:30px;position:relative;font-size:16px;line-height:1.45}
+#ens .opt li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+#ens .opt-note{font-size:14px;color:var(--slate);margin:18px 0 24px}
+@media (max-width:760px){#ens .opts{grid-template-columns:1fr}#ens .opt{padding:26px}#ens .opt-price{font-size:46px}#ens .vol{width:auto}#ens .vol-b{flex:1;padding:10px 12px;font-size:14px}}
 </style>
 </head>
 <body style="margin:0">
@@ -539,52 +556,17 @@
   <div class="wrap">
     <div class="head">
       <h2>How a month with us works</h2>
-      <p>Pick who films. Either way, we take the work off your plate.</p>
+      <p>Every month, the same simple routine. Want us to film? Pick Option B below.</p>
     </div>
-    <div class="mode-tabs" role="tablist" aria-label="Who films">
-      <button class="mode" role="tab" type="button" aria-selected="true" aria-controls="m-you">You film</button>
-      <button class="mode" role="tab" type="button" aria-selected="false" aria-controls="m-we">We film</button>
-      <button class="mode" role="tab" type="button" aria-selected="false" aria-controls="m-compare">Compare</button>
-    </div>
-
-    <div class="mode-panel" id="m-you" role="tabpanel">
-      <p class="mode-lead"><b>Your part: film on your phone and approve.</b> We handle everything else. Included in every plan.</p>
+    <div class="mode-panel">
       <div class="month">
         <div class="step sky"><div class="who">We do it</div><div class="when">1</div><h3>We script it</h3><p>Scripts and a shot list, sent to you.</p></div>
-        <div class="step sky yours"><div class="who">Your part</div><div class="when">2</div><h3>You film it</h3><p>Shoot on your phone, upload by the 15th.</p></div>
+        <div class="step sky"><div class="who">You or us</div><div class="when">2</div><h3>You or we film</h3><p>Shoot on your phone, or our crew comes to you.</p></div>
         <div class="step sky yours"><div class="who">Your part</div><div class="when">3</div><h3>You approve</h3><p>One tap in your content calendar.</p></div>
         <div class="step sky"><div class="who">We do it</div><div class="when">4</div><h3>We post</h3><p>Facebook, Instagram and TikTok.</p></div>
         <div class="step sky"><div class="who">We do it</div><div class="when">5</div><h3>We run ads</h3><p>Meta ads, set up and managed.</p></div>
         <div class="step sky"><div class="who">We do it</div><div class="when">6</div><h3>Leads come in</h3><p>Every lead gets an instant text back.</p></div>
       </div>
-    </div>
-
-    <div class="mode-panel" id="m-we" role="tabpanel" hidden>
-      <p class="mode-lead"><b>Your part: just approve.</b> Our team films for you. $160/hour, most shoots $480 to $640 plus drive time.</p>
-      <div class="month">
-        <div class="step sky"><div class="who">We do it</div><div class="when">1</div><h3>We script it</h3><p>Scripts and a shot list, sent to you.</p></div>
-        <div class="step sky"><div class="who">We do it</div><div class="when">2</div><h3>We film it</h3><p>Our crew shoots on site, you just show up.</p></div>
-        <div class="step sky yours"><div class="who">Your part</div><div class="when">3</div><h3>You approve</h3><p>One tap in your content calendar.</p></div>
-        <div class="step sky"><div class="who">We do it</div><div class="when">4</div><h3>We post</h3><p>Facebook, Instagram and TikTok.</p></div>
-        <div class="step sky"><div class="who">We do it</div><div class="when">5</div><h3>We run ads</h3><p>Meta ads, set up and managed.</p></div>
-        <div class="step sky"><div class="who">We do it</div><div class="when">6</div><h3>Leads come in</h3><p>Every lead gets an instant text back.</p></div>
-      </div>
-    </div>
-
-    <div class="mode-panel" id="m-compare" role="tabpanel" hidden>
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead><tr><th></th><th>You film</th><th>We film</th></tr></thead>
-          <tbody>
-            <tr><th>Who films</th><td data-l="You film">You, on your phone</td><td data-l="We film">Our crew, on site</td></tr>
-            <tr><th>Your part</th><td data-l="You film">Film, upload, approve</td><td data-l="We film">Just approve</td></tr>
-            <tr><th>Cost</th><td data-l="You film">Included in your plan</td><td data-l="We film">$160/hour, usually $480 to $640 plus drive time</td></tr>
-            <tr><th>Scripts, editing, posting, ads and leads</th><td data-l="You film">Included</td><td data-l="We film">Included</td></tr>
-            <tr><th>Best for</th><td data-l="You film">Everyday content from your jobs and team</td><td data-l="We film">Polished reels, launches and big projects</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="cta-row" style="margin-top:22px"><a class="btn btn-blue" href="#plans">See plans</a><a class="btn btn-line" href="#CALENDLY-FILMING">Book a filming project</a></div>
     </div>
 
     <div class="promises">
@@ -627,57 +609,50 @@
 <section class="pad" id="plans">
   <div class="wrap">
     <div class="head">
-      <h2>Simple monthly plans</h2>
-      <p>Pick a plan, pay online, and we start this month. Ad spend is separate and paid directly to Meta.</p>
+      <h2>Pick who films. We do the rest.</h2>
+      <p>Two simple options. Same scripts, editing, posting, ads and lead follow up. The only difference is who holds the camera.</p>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <div class="name">Plan A</div>
-        <h3>Social + Ads</h3>
-        <div class="price">$720<small> /month</small></div>
-        <div class="note">Ad spend is separate, paid directly to Meta.</div>
+    <div class="vol" role="group" aria-label="Posts per month">
+      <button type="button" class="vol-b" data-v="a" aria-pressed="true">12 posts a month</button>
+      <button type="button" class="vol-b" data-v="b" aria-pressed="false">22 posts a month</button>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <div class="opt-tag">Option A</div>
+        <h3>You film</h3>
+        <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
+        <div class="opt-sub">Everything below included</div>
+        <div class="opt-you">Your part: film on your phone and approve</div>
         <ul>
-          <li>12 posts a month (9 photos, 3 short videos)</li>
-          <li>Facebook, Instagram and TikTok</li>
-          <li>Scripts and step by step filming instructions every month</li>
-          <li>1 Meta ad campaign a month</li>
-          <li>Custom CRM for your leads: instant text and email response, follow up, and alerts to your team</li>
-          <li>Approve every post before it goes live</li>
+          <li>We write your scripts and shot list</li>
+          <li>You film on your phone and upload</li>
+          <li>We edit, write captions and post</li>
+          <li class="v-posts">12 posts a month (9 photos, 3 videos)</li>
+          <li class="v-ads">1 Meta ad campaign a month</li>
+          <li>Every lead gets an instant text and email</li>
           <li>Monthly results report</li>
         </ul>
-        <a class="btn btn-line" href="#STRIPE-PLAN-A">Start Plan A</a>
+        <a class="btn btn-line opt-go" href="#STRIPE-PLAN-A" data-a="#STRIPE-PLAN-A" data-b="#STRIPE-PLAN-B">Start Option A</a>
       </div>
-      <div class="plan featured">
-        <div class="name">Plan B</div>
-        <h3>Social Department</h3>
-        <div class="price">$1,280<small> /month</small></div>
-        <div class="note">Ad spend is separate, paid directly to Meta.</div>
+      <div class="opt best">
+        <div class="opt-tag">Option B &middot; Most hands-off</div>
+        <h3>We film</h3>
+        <div class="opt-price"><span class="v-price">$720</span><small> /month</small></div>
+        <div class="opt-sub">+ shoot day from $480 (3 to 4 hours at $160/hour, plus drive time)</div>
+        <div class="opt-you">Your part: just approve</div>
         <ul>
-          <li>22 posts a month (12 photos, 10 short videos)</li>
-          <li>Facebook, Instagram and TikTok</li>
-          <li>Scripts and step by step filming instructions every month</li>
-          <li>2 Meta ad campaigns a month</li>
-          <li>Custom CRM for your leads: instant text and email response, follow up, and alerts to your team</li>
-          <li>Approve every post before it goes live</li>
+          <li>We write your scripts and plan every shot</li>
+          <li>Our crew films on site</li>
+          <li>We edit, write captions and post</li>
+          <li class="v-posts">12 posts a month (9 photos, 3 videos)</li>
+          <li class="v-ads">1 Meta ad campaign a month</li>
+          <li>Every lead gets an instant text and email</li>
           <li>Monthly results report</li>
         </ul>
-        <a class="btn btn-blue" href="#STRIPE-PLAN-B">Start Plan B</a>
+        <a class="btn btn-blue" href="#CALENDLY-FILMING">Start Option B</a>
       </div>
     </div>
-    <div class="addon">
-      <div>
-        <h3>Add filming to either plan</h3>
-        <div class="rate">$160/hour, per project</div>
-        <p>Most projects take 3 to 4 hours ($480 to $640), covering filming, editing, delivery and revisions. Plus drive time.</p>
-      </div>
-      <ul>
-        <li>We write the scripts and plan every shot</li>
-        <li>Our team films on site</li>
-        <li>Edited and delivered ready to post</li>
-        <li>Add it whenever you need it</li>
-      </ul>
-      <a class="btn btn-blue" href="#CALENDLY-FILMING">Book a filming project</a>
-    </div>
+    <p class="opt-note">Ad spend is separate and paid directly to Meta. Filming covers Chester and Delaware County. No contracts, month to month.</p>
     <div class="else">
       <h3>Looking for something else?</h3>
       <a class="btn btn-blue" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
@@ -818,6 +793,17 @@
     mt.querySelectorAll(".mode").forEach(function(t){t.setAttribute("aria-selected",t===b)});
     document.querySelectorAll("#ens .mode-panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
   });
+
+  // Options: 12 or 22 posts switch
+  var V={a:{p:"$720",posts:"12 posts a month (9 photos, 3 videos)",ads:"1 Meta ad campaign a month"},b:{p:"$1,280",posts:"22 posts a month (12 photos, 10 videos)",ads:"2 Meta ad campaigns a month"}};
+  document.querySelectorAll("#ens .vol-b").forEach(function(btn){btn.addEventListener("click",function(){
+    var k=btn.dataset.v;
+    document.querySelectorAll("#ens .vol-b").forEach(function(o){o.setAttribute("aria-pressed",o===btn)});
+    document.querySelectorAll("#ens .v-price").forEach(function(e){e.textContent=V[k].p});
+    document.querySelectorAll("#ens .v-posts").forEach(function(e){e.textContent=V[k].posts});
+    document.querySelectorAll("#ens .v-ads").forEach(function(e){e.textContent=V[k].ads});
+    var g=document.querySelector("#ens .opt-go"); if(g) g.setAttribute("href",g.dataset[k]);
+  })});
 
   // Case study videos
   document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
