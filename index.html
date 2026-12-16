@@ -464,7 +464,20 @@
 #ens .aj-cta{display:grid;gap:8px;margin-top:14px}
 #ens .aj-cta .btn{width:100%;padding:13px 18px}
 #ens .aj-back{background:none;border:0;color:var(--blue-dk);font:700 14px var(--f);margin-top:12px;cursor:pointer;padding:6px 0;text-decoration:underline}
-@media (max-width:760px){#ens .aj{right:12px;bottom:12px}#ens .aj-btn{padding:6px 16px 6px 6px;font-size:15px}}
+@media (max-width:760px){#ens .aj{right:12px;bottom:12px}#ens .aj-btn{padding:6px 16px 6px 6px;font-size:15px}}#ens .aj-av{position:relative}#ens .aj-av img{position:absolute;inset:0}
+
+#ens .orow{padding:56px 0 64px;background:var(--sky,#EAF3FE)}
+#ens .orow h2{font-size:30px;color:#1A2A8C;margin-bottom:20px}
+#ens .or-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+#ens .or-card{display:flex;flex-direction:column;background:#fff;border:1px solid #D6E4F7;border-radius:18px;overflow:hidden;text-decoration:none;color:#0E2240;transition:border-color .2s,transform .2s}
+#ens .or-card:hover{border-color:#2B5BDF;transform:translateY(-2px)}
+#ens .or-img{aspect-ratio:16/10;background:#0E2240;overflow:hidden;display:block}
+#ens .or-img img{width:100%;height:100%;object-fit:cover;display:block}
+#ens .or-txt{padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#ens .or-txt b{font-size:17px;color:#1A2A8C}
+#ens .or-txt span{color:#EE8A12;font-weight:800;white-space:nowrap}
+#ens .or-call{margin-top:18px;color:#51627C}
+#ens .or-call a{color:#2B5BDF;font-weight:700}
 </style>
 <style>
 #ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
@@ -680,11 +693,10 @@
   <div class="wrap">
     <a class="logo" href="/"><img src="img/enet-mark.png" alt="" width="500" height="500"><span>eNet Social Media</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#social">Social media</a>
+      <a href="/social">Social media</a>
       <a href="/tours#photos">Photos</a>
-      <a href="/drone">Drone</a>
       <a href="/tours">3D tours</a>
-      <a href="#pricing">Pricing</a>
+      <a href="/drone">Drone</a>
       <a href="/results">Results</a>
       <a class="btn btn-blue" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
     </nav>
@@ -731,77 +743,22 @@
     <div class="pick-grid">
       <div class="pk">
         <div class="pk-img"><img src="img/social-reels.webp" alt="Social media videos we made for local businesses" loading="lazy"></div>
-        <div class="pk-body"><h3>Social media</h3><p>We make your posts and videos and run your ads.</p><div class="pk-price">From <b>$720</b><small>/month</small></div><a class="btn btn-blue" href="#pricing">See the 2 plans</a><a class="pk-link" href="#work">See videos we made</a></div>
+        <div class="pk-body"><h3>Social media</h3><p>We make your posts and videos and run your ads.</p><div class="pk-price">Starting at <b>$720</b><small>/month</small></div><a class="btn btn-blue" href="/social">See the 2 plans</a><a class="pk-link" href="#work">See videos we made</a></div>
       </div>
       <div class="pk">
         <div class="pk-img"><img src="img/realestate/kitchen-sm.webp" alt="Professional photo of a kitchen" loading="lazy"></div>
-        <div class="pk-body"><h3>Professional photos</h3><p>Every room, shot and edited. Ready to post.</p><div class="pk-price"><b>$500</b></div><a class="btn btn-blue" href="https://buy.stripe.com/00wfZh5dF7u5gnNfkU1ZS08">Buy now</a><a class="pk-link" href="/tours#photos">See photos first</a></div>
+        <div class="pk-body"><h3>Professional photos</h3><p>Every room, shot and edited. Ready to post.</p><div class="pk-price">Starting at <b>$500</b></div><a class="btn btn-blue" href="https://buy.stripe.com/00wfZh5dF7u5gnNfkU1ZS08">Buy now</a><a class="pk-link" href="/tours#photos">See photos first</a></div>
       </div>
       <div class="pk">
         <div class="pk-img"><img src="https://photos.giraffe360.com/enet-social/a1fbe19a797141a198362cc4bf8f40b4/CAM06386G6-PR0039-STILL001-thumbnail-h750-70.jpg" alt="A new home we shot for a 3D tour" loading="lazy"><span class="pk-badge">3D</span></div>
-        <div class="pk-body"><h3>Photos + 3D tour</h3><p>Photos, plus a tour people can walk through online.</p><div class="pk-price"><b>$850</b></div><a class="btn btn-blue" href="https://buy.stripe.com/fZu9AT5dF8y90oP1u41ZS09">Buy now</a><a class="pk-link" href="/tours">Try a tour first</a></div>
+        <div class="pk-body"><h3>Photos + 3D tour</h3><p>Photos, plus a tour people can walk through online.</p><div class="pk-price">Starting at <b>$850</b></div><a class="btn btn-blue" href="https://buy.stripe.com/fZu9AT5dF8y90oP1u41ZS09">Buy now</a><a class="pk-link" href="/tours">Try a tour first</a></div>
       </div>
       <div class="pk">
         <div class="pk-img"><img src="img/drone/demichele-pool-sm.webp" alt="Drone photo of a backyard pool" loading="lazy"></div>
-        <div class="pk-body"><h3>Drone</h3><p>Photos and video from the sky.</p><div class="pk-price">From <b>$350</b></div><a class="btn btn-blue" href="tel:+16102356911">Call for a price</a><a class="pk-link" href="/drone">See drone videos</a></div>
+        <div class="pk-body"><h3>Drone</h3><p>Photos and video from the sky.</p><div class="pk-price">Starting at <b>$350</b></div><a class="btn btn-blue" href="tel:+16102356911">Call for a price</a><a class="pk-link" href="/drone">See drone videos</a></div>
       </div>
     </div>
     <p class="pk-area"><b>Photos, 3D tours and drone:</b> Chester County and the Greater Philadelphia area. Farther away? <a href="tel:+16102356911">Call us first.</a></p>
-  </div>
-</section>
-
-<section class="pad sky" id="social">
-  <div class="wrap">
-    <div class="head"><h2>How social media works</h2><p>3 steps. Every month.</p></div>
-    <div class="s3">
-      <div class="s3-step"><span class="n">1</span><h3>We plan it</h3><ul><li>We write the scripts</li><li>We plan every shot</li><li>We tell you what to film, or we film it</li></ul></div>
-      <div class="s3-step"><span class="n">2</span><h3>You approve</h3><ul><li>Look it over</li><li>Tap approve</li></ul></div>
-      <div class="s3-step"><span class="n">3</span><h3>We do the rest</h3><ul><li>We post</li><li>We run the ads</li><li>We send you the leads</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="pad" id="pricing">
-  <div class="wrap">
-    <div class="head"><h2>Pick a social media plan</h2><p>The only difference is who films.</p></div>
-    <div class="plans2">
-      <div class="pl">
-        <div class="pl-tag">Option A</div>
-        <h3>You film</h3>
-        <div class="pl-price">$720<small>/month</small></div>
-        <ul>
-          <li>You film on your phone. We tell you what to shoot.</li>
-          <li>We edit, write the captions and post</li>
-          <li>12 posts a month</li>
-          <li>We run your Facebook and Instagram ads</li>
-          <li>Every lead gets a text back right away</li>
-        </ul>
-        <a class="btn btn-line" href="https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04">Buy Option A</a>
-      </div>
-      <div class="pl best">
-        <div class="pl-tag">Option B &middot; Easiest</div>
-        <h3>We film</h3>
-        <div class="pl-price">$1,280<small>/month</small></div>
-        <ul>
-          <li>We come to you and film once a month</li>
-          <li>We edit, write the captions and post</li>
-          <li>12 posts a month</li>
-          <li>We run your Facebook and Instagram ads</li>
-          <li>Every lead gets a text back right away</li>
-        </ul>
-        <a class="btn btn-blue" href="https://buy.stripe.com/7sY5kDdKb6q1gnNegQ1ZS06">Buy Option B</a>
-      </div>
-    </div>
-    <p class="pl-note">Pay each month. No contract. Ad money is separate and goes straight to Facebook. Social media works anywhere. Filming (Option B) is in Chester County and the Greater Philadelphia area.</p>
-    <div class="after">
-      <h3>What happens after you pay?</h3>
-      <div class="after-row">
-        <div><span class="n">1</span><b>You pay online</b></div>
-        <div><span class="n">2</span><b>You pick a time on our calendar</b></div>
-        <div><span class="n">3</span><b>We get started</b></div>
-      </div>
-      <p>Not sure which one? <a href="tel:+16102356911">Call 610-235-6911</a> or <a href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">book a call</a>.</p>
-    </div>
   </div>
 </section>
 
@@ -882,7 +839,7 @@
     </div>
     <div>
       <h4>Pages</h4>
-      <ul><li><a href="/#social">Social media</a></li><li><a href="/tours#photos">Photos</a></li><li><a href="/drone">Drone</a></li><li><a href="/tours">3D tours</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/results">Results</a></li></ul>
+      <ul><li><a href="/social">Social media</a></li><li><a href="/tours#photos">Photos</a></li><li><a href="/tours">3D tours</a></li><li><a href="/drone">Drone</a></li><li><a href="/results">Results</a></li></ul>
     </div>
     <div class="legal">© 2026 eNet Social Media. All rights reserved.</div>
   </div>
@@ -890,10 +847,10 @@
 
 <div class="aj" id="askJoe">
   <div class="aj-panel" id="ajPanel" hidden>
-    <div class="aj-head"><span class="aj-av">J</span><div><b>Joe</b><small>eNet Social Media, West Chester</small></div><button class="aj-x" type="button" id="ajClose" aria-label="Close">&times;</button></div>
+    <div class="aj-head"><span class="aj-av"><img src="https://lh3.googleusercontent.com/a/ACg8ocLurDdZRSHFDa4xbfbJFF5zOsI1G7gz5I1mE5eGsxGnBrKg2w39=s200-c" alt="Joe Shur" referrerpolicy="no-referrer" onerror="this.remove()">J</span><div><b>Joe</b><small>eNet Social Media, West Chester</small></div><button class="aj-x" type="button" id="ajClose" aria-label="Close">&times;</button></div>
     <div class="aj-body" id="ajBody"></div>
   </div>
-  <button class="aj-btn" type="button" id="ajOpen" aria-expanded="false"><span class="aj-av">J</span><span>Ask Joe</span></button>
+  <button class="aj-btn" type="button" id="ajOpen" aria-expanded="false"><span class="aj-av"><img src="https://lh3.googleusercontent.com/a/ACg8ocLurDdZRSHFDa4xbfbJFF5zOsI1G7gz5I1mE5eGsxGnBrKg2w39=s200-c" alt="Joe Shur" referrerpolicy="no-referrer" onerror="this.remove()">J</span><span>Ask Joe</span></button>
 </div>
 
 <dialog id="ensModal" aria-label="Video player">
@@ -1018,9 +975,9 @@ var S={
  photos:{q:"Want a 3D tour with your photos?",o:[["Just photos","rP"],["Photos + 3D tour","r3d"]]},
  rA:{r:"Option A: You film",p:"$720/month",d:"You film on your phone and I tell you what to shoot. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.A},
  rB:{r:"Option B: We film",p:"$1,280/month",d:"We come film once a month. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.B},
- rP:{r:"Professional photos",p:"$500",d:"Every room, shot and edited. Want outside photos too? Add them at checkout for $200.",buy:L.P,area:1},
- r3d:{r:"Photos + 3D tour",p:"$850",d:"Photos plus a 3D tour people can walk through online. Add outside photos at checkout for $200.",buy:L.T,area:1},
- drone:{r:"Drone",p:"From $350",d:"Every property is different. Call me and I'll give you an exact price.",area:1},
+ rP:{r:"Professional photos",p:"Starting at $500",d:"Every room, shot and edited. Want outside photos too? Add them at checkout for $200.",buy:L.P,area:1},
+ r3d:{r:"Photos + 3D tour",p:"Starting at $850",d:"Photos plus a 3D tour people can walk through online. Add outside photos at checkout for $200.",buy:L.T,area:1},
+ drone:{r:"Drone",p:"Starting at $350",d:"Every property is different. Call me and I'll give you an exact price.",area:1},
  unsure:{r:"Let's just talk",d:"Tell me about your business and I'll tell you what makes sense. No pressure."}
 };
 var body=document.getElementById("ajBody"),panel=document.getElementById("ajPanel"),open=document.getElementById("ajOpen");
