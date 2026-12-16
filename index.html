@@ -184,6 +184,27 @@
 #ens .stars{margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:16px}
 #ens .step-list{list-style:none;margin-top:4px;display:grid;gap:6px}#ens .step-list li{position:relative;padding-left:18px;color:var(--slate);font-size:15px;line-height:1.4}#ens .step-list li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
 #ens .tt>div{padding:40px 0}#ens .tt .tt-price{color:#fff;font-size:20px;font-weight:700;margin:4px 0 20px}#ens .tt .tt-price b{color:var(--orange);font-size:34px;font-weight:800;letter-spacing:-.02em;margin-left:4px}
+#ens .final-card{border:2px solid var(--blue);border-radius:32px;background:#fff;padding:64px 40px;text-align:center;box-shadow:0 24px 50px rgba(43,91,223,.10)}
+#ens .other{padding:0 0 104px}
+#ens .other .kick{color:var(--orange)}
+#ens .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#ens .svc{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+#ens .svc:hover{border-color:var(--blue);box-shadow:0 18px 40px rgba(43,91,223,.12);transform:translateY(-2px)}
+#ens .svc-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0E2240}
+#ens .svc-img img{width:100%;height:100%;object-fit:cover}
+#ens .svc-badge{position:absolute;top:14px;left:14px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+#ens .svc-drone{display:grid;place-items:center;background:linear-gradient(135deg,#1D45C2,#0E2240)}
+#ens .svc-drone svg{width:84px;height:84px}
+#ens .svc-body{padding:26px;display:flex;flex-direction:column;flex:1}
+#ens .svc-body h3{font-size:23px;margin-bottom:8px}
+#ens .svc-body p{color:var(--slate);font-size:16px;margin-bottom:18px;flex:1}
+#ens .svc-price{font-weight:700;color:var(--ink);margin-bottom:16px}
+#ens .svc-price b{color:var(--orange);font-size:28px;font-weight:800;letter-spacing:-.02em;margin-left:4px}
+#ens .svc-price b.call{font-size:22px;margin:0}
+#ens .svc-go{font-weight:800;color:var(--blue-dk)}
+#ens .svc-go:after{content:" \2192"}
+@media (max-width:1000px){#ens .svc-grid{grid-template-columns:1fr 1fr}#ens .svc:last-child{grid-column:1/-1}}
+@media (max-width:760px){#ens .svc-grid{grid-template-columns:1fr}#ens .final-card{padding:40px 22px;border-radius:24px}#ens .other{padding:0 0 64px}}
 #ens .q-stars{display:flex;align-items:center;gap:10px;color:#FBBC04;letter-spacing:3px;font-size:22px;line-height:1;margin-bottom:14px}#ens .g-logo{width:24px;height:24px;flex:none}
 #ens .stars b{color:#FBBC04;letter-spacing:2px;font-size:20px}
 #ens .stars a{font-weight:800;color:var(--blue-dk)}
@@ -682,21 +703,34 @@
 
 <section class="pad final">
   <div class="wrap">
-    <h2>Let's get your business posting this month</h2>
-    <p>Start a plan online in two minutes, or book a call and we'll put together exactly what you need.</p>
-    <div class="cta-row">
-      <a class="btn btn-blue" href="#plans">Start a plan</a>
-      <a class="btn btn-line" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
+    <div class="final-card">
+      <h2>Let's get your business posting this month</h2>
+      <p>Start a plan online in two minutes, or book a call and we'll put together exactly what you need.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="#plans">Start a plan</a>
+        <a class="btn btn-line" href="#CALENDLY-BOOK-A-CALL">Book a call</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="tour-teaser">
+<section class="other" id="other">
   <div class="wrap">
-    <a class="tt" href="/tours">
-      <img src="img/birdie/whole-venue-sm.webp" alt="Birdie Time Golf Co. venue photo" loading="lazy">
-      <div><span class="kick">Other services</span><h2>Professional photography and 3D virtual tours</h2><p>We also shoot professional photos and interactive 3D walkthroughs of homes, venues and businesses. Edited photos, a 3D tour, a floor plan and a walkthrough video from about an hour on site.</p><p class="tt-price">Starting at <b>$500</b></p><span class="btn btn-blue">See photos and 3D tours</span></div>
-    </a>
+    <div class="head"><span class="kick">Other services</span><h2>Photography, 3D tours and drone</h2><p>Need more than social media? We also shoot your space, inside and out.</p></div>
+    <div class="svc-grid">
+      <a class="svc" href="/tours#photos">
+        <div class="svc-img"><img src="img/birdie/whole-venue-sm.webp" alt="Professional photo of Birdie Time Golf Co." loading="lazy"></div>
+        <div class="svc-body"><h3>Professional photography</h3><p>Every room, edited and ready for your website, listings and social media.</p><div class="svc-price">Starting at <b>$500</b></div><span class="svc-go">See the photos</span></div>
+      </a>
+      <a class="svc" href="/tours">
+        <div class="svc-img"><img src="img/birdie/lounge-bar-sm.webp" alt="Birdie Time Golf Co. lounge, from the 3D tour" loading="lazy"><span class="svc-badge">3D</span></div>
+        <div class="svc-body"><h3>3D virtual tours</h3><p>Let customers walk through before they call. Includes photos, a floor plan and a walkthrough video.</p><div class="svc-price">Starting at <b>$850</b></div><span class="svc-go">Walk through a tour</span></div>
+      </a>
+      <a class="svc" href="/drone">
+        <div class="svc-img svc-drone"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="8"/><circle cx="50" cy="14" r="8"/><circle cx="14" cy="50" r="8"/><circle cx="50" cy="50" r="8"/><path d="M20 20l8 8M44 20l-8 8M20 44l8-8M44 44l-8-8"/><rect x="26" y="26" width="12" height="12" rx="3"/></g></svg></div>
+        <div class="svc-body"><h3>Drone photography</h3><p>Aerial photos and video of your property, project or business.</p><div class="svc-price"><b class="call">Call for pricing</b></div><span class="svc-go">Learn more</span></div>
+      </a>
+    </div>
   </div>
 </section>
 
