@@ -941,16 +941,6 @@
     document.querySelectorAll("#ens .mode-panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
   });
 
-  // Options: 12 or 22 posts switch
-  var V={a:{fee:"$21.82",p:"$720",posts:"12 posts a month (9 photos, 3 videos)",ads:"1 Meta ad campaign a month"},b:{fee:"$38.55",p:"$1,280",posts:"22 posts a month (12 photos, 10 videos)",ads:"2 Meta ad campaigns a month"}};
-  document.querySelectorAll("#ens .vol-b").forEach(function(btn){btn.addEventListener("click",function(){
-    var k=btn.dataset.v;
-    document.querySelectorAll("#ens .vol-b").forEach(function(o){o.setAttribute("aria-pressed",o===btn)});
-    document.querySelectorAll("#ens .v-price").forEach(function(e){e.textContent=V[k].p});
-    document.querySelectorAll("#ens .v-posts").forEach(function(e){e.textContent=V[k].posts});
-    document.querySelectorAll("#ens .v-ads").forEach(function(e){e.textContent=V[k].ads});
-    document.querySelectorAll("#ens .opt-go,#ens .opt-card-go").forEach(function(g){g.setAttribute("href",g.dataset[k])});document.querySelectorAll("#ens .v-fee").forEach(function(e){e.textContent=V[k].fee});
-  })});
 
   // Case study videos
   document.querySelectorAll("[data-case]").forEach(function(el){var v=ALL[el.getAttribute("data-case")]; if(v) el.outerHTML=tile(v)});
