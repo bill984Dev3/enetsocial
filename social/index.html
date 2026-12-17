@@ -506,7 +506,7 @@
 #ens .fq[open] summary:after{content:"–"}
 #ens .fq p{color:var(--slate);padding-bottom:18px;font-size:16px}
 @media (max-width:900px){#ens .rv3-grid{grid-template-columns:1fr;gap:40px}}@media (max-width:900px){#ens .who{grid-template-columns:1fr}}
-#ens .tl p strong{color:var(--ink);font-weight:700}#ens .rv3-drive{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:22px;overflow:hidden;background:#000;cursor:pointer}#ens .rv3-drive img{width:100%;height:100%;object-fit:cover;display:block}#ens .rv3-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--orange);box-shadow:0 8px 24px rgba(0,0,0,.35)}#ens .rv3-play:after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}#ens .rv3-phone iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:22px;display:block;background:#000}#ens .vmodal{position:fixed;inset:0;z-index:60;background:rgba(6,14,30,.92);display:flex;align-items:center;justify-content:center}#ens .vmodal[hidden]{display:none}#ens .vm-box{position:relative}#ens .vm-frame{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}#ens .vm-frame iframe{width:100%;height:100%;border:0;display:block}#ens .vm-x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0E2240;font-size:28px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.3)}@media (max-width:600px){#ens .vm-x{top:8px;right:8px}}</style>
+#ens .tl p strong{color:var(--ink);font-weight:700}#ens .rv3-drive{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:22px;overflow:hidden;background:#000;cursor:pointer}#ens .rv3-drive img{width:100%;height:100%;object-fit:cover;display:block}#ens .rv3-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--orange);box-shadow:0 8px 24px rgba(0,0,0,.35)}#ens .rv3-play:after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}#ens .rv3-phone iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:22px;display:block;background:#000}#ens .vmodal{position:fixed;inset:0;z-index:60;background:rgba(6,14,30,.92);display:flex;align-items:center;justify-content:center}#ens .vmodal[hidden]{display:none}#ens .vm-box{position:relative}#ens .vm-frame{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}#ens .vm-frame iframe{width:100%;height:100%;border:0;display:block}#ens .vm-x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0E2240;font-size:28px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.3)}@media (max-width:600px){#ens .vm-x{top:8px;right:8px}}#ens .plans2.plans3{grid-template-columns:repeat(3,1fr);max-width:1180px}#ens .pl.custom{background:var(--blue-ink);border-color:var(--blue-ink);color:#fff}#ens .pl.custom h3,#ens .pl.custom .pl-price{color:#fff}#ens .pl.custom .pl-tag{color:var(--orange)}#ens .pl.custom li{color:#E3EBF7}#ens .pl.custom li:before{color:var(--orange)}#ens .pl.custom .pl-price small{color:#C9D5E8;display:block;font-size:15px;margin:4px 0 0}#ens .pl-quote{font-size:40px}#ens .pl-call{text-align:center;color:var(--blue-dk);font-weight:700;font-size:15px;text-decoration:underline}#ens .pl.custom .pl-call{color:#fff}@media (max-width:1000px){#ens .plans2.plans3{grid-template-columns:1fr;max-width:520px}}</style>
 <style>
 #ensIntro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
 #ensIntro.go{transform:translateY(-100%)}
@@ -743,7 +743,7 @@
       <p class="hero-sub">We plan it, film it (or tell you what to film), post it, and run your Facebook and Instagram ads. You just approve.</p>
       <div class="cta-row">
         <a class="btn btn-blue" href="#examples">See how it works</a>
-        <a class="btn btn-line" href="#pricing">See the 2 plans</a>
+        <a class="btn btn-line" href="#pricing">See the plans</a>
       </div>
       <div class="proof">
         <div><strong>5 stars</strong>340+ Google reviews</div>
@@ -798,8 +798,8 @@
 
 <section class="pad" id="pricing">
   <div class="wrap">
-    <div class="head"><h2>Pick a social media plan</h2><p>The only difference is who films.</p></div>
-    <div class="plans2">
+    <div class="head"><h2>Pick a social media plan</h2><p>A and B differ only in who films. C is built around you.</p></div>
+    <div class="plans2 plans3">
       <div class="pl">
         <div class="pl-tag">Option A</div>
         <h3>You film</h3>
@@ -812,6 +812,7 @@
           <li>Every lead gets a text back right away</li>
         </ul>
         <a class="btn btn-line" href="https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04">Buy Option A</a>
+        <a class="pl-call" href="tel:+16102356911">Questions? Call 610-235-6911</a>
       </div>
       <div class="pl best">
         <div class="pl-tag">Option B &middot; Easiest</div>
@@ -825,6 +826,21 @@
           <li>Every lead gets a text back right away</li>
         </ul>
         <a class="btn btn-blue" href="https://buy.stripe.com/7sY5kDdKb6q1gnNegQ1ZS06">Buy Option B</a>
+        <a class="pl-call" href="tel:+16102356911">Questions? Call 610-235-6911</a>
+      </div>
+      <div class="pl custom">
+        <div class="pl-tag">Option C &middot; Custom</div>
+        <h3>Built for you</h3>
+        <div class="pl-price pl-quote">Custom<small>priced for your needs</small></div>
+        <ul>
+          <li>As many posts as you need</li>
+          <li>More filming days, more locations</li>
+          <li>Add photos, drone and 3D tours</li>
+          <li>We run your Facebook and Instagram ads</li>
+          <li>Every lead gets a text back right away</li>
+        </ul>
+        <a class="btn btn-blue" href="https://calendly.com/joe-enetsocial/call" target="_blank" rel="noopener">Book a call</a>
+        <a class="pl-call" href="tel:+16102356911">or call 610-235-6911</a>
       </div>
     </div>
     <p class="pl-note">Pay each month. No contract. Ad money is separate and goes straight to Facebook. Social media works anywhere. Filming (Option B) is in Chester County and the Greater Philadelphia area.</p>
@@ -1055,13 +1071,14 @@ var L={A:"https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04",B:"https://buy.stripe.
 var AREA='<p class="aj-small">We shoot in Chester County and the Greater Philadelphia area. Farther away? Call me first.</p>';
 var S={
  start:{q:"Hi, I'm Joe. What does your business need?",o:[["Social media","social"],["Real estate or business photos","photos"],["3D tour","r3d"],["Drone","drone"],["Not sure yet","unsure"]]},
- social:{q:"Who should film your videos?",o:[["I'll film on my phone","rA"],["You film it for me","rB"]]},
+ social:{q:"Who should film your videos?",o:[["I'll film on my phone","rA"],["You film it for me","rB"],["I need something bigger or custom","rC"]]},
  photos:{q:"Want a 3D tour with your photos?",o:[["Just photos","rP"],["Photos + 3D tour","r3d"]]},
  rA:{r:"Option A: You film",p:"$720/month",d:"You film on your phone and I tell you what to shoot. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.A},
  rB:{r:"Option B: We film",p:"$1,280/month",d:"We come film once a month. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.B},
  rP:{r:"Photos",p:"Starting at $500",d:"Every room and space, shot and edited. Want outside photos too? Add them at checkout for $200.",buy:L.P,area:1},
  r3d:{r:"Photos + 3D tour",p:"Starting at $850",d:"Photos plus a 3D tour people can walk through online. Add outside photos at checkout for $200.",buy:L.T,area:1},
  drone:{r:"Drone",p:"Starting at $350",d:"Every property is different. Call me and I'll give you an exact price.",area:1},
+ rC:{r:"Option C: Custom",p:"Priced for you",d:"More posts, more filming, more locations or photos, drone and 3D tours bundled in. Tell me what you need and I'll build the plan."},
  unsure:{r:"Let's just talk",d:"Tell me about your business and I'll tell you what makes sense. No pressure."}
 };
 var body=document.getElementById("ajBody"),panel=document.getElementById("ajPanel"),open=document.getElementById("ajOpen");

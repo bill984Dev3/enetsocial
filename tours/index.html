@@ -602,13 +602,14 @@ var L={A:"https://buy.stripe.com/14A28raxZ3dP6Nd6Oo1ZS04",B:"https://buy.stripe.
 var AREA='<p class="aj-small">We shoot in Chester County and the Greater Philadelphia area. Farther away? Call me first.</p>';
 var S={
  start:{q:"Hi, I'm Joe. What does your business need?",o:[["Social media","social"],["Real estate or business photos","photos"],["3D tour","r3d"],["Drone","drone"],["Not sure yet","unsure"]]},
- social:{q:"Who should film your videos?",o:[["I'll film on my phone","rA"],["You film it for me","rB"]]},
+ social:{q:"Who should film your videos?",o:[["I'll film on my phone","rA"],["You film it for me","rB"],["I need something bigger or custom","rC"]]},
  photos:{q:"Want a 3D tour with your photos?",o:[["Just photos","rP"],["Photos + 3D tour","r3d"]]},
  rA:{r:"Option A: You film",p:"$720/month",d:"You film on your phone and I tell you what to shoot. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.A},
  rB:{r:"Option B: We film",p:"$1,280/month",d:"We come film once a month. We edit, post 12 times a month, run your ads and text every lead back.",buy:L.B},
  rP:{r:"Photos",p:"Starting at $500",d:"Every room and space, shot and edited. Want outside photos too? Add them at checkout for $200.",buy:L.P,area:1},
  r3d:{r:"Photos + 3D tour",p:"Starting at $850",d:"Photos plus a 3D tour people can walk through online. Add outside photos at checkout for $200.",buy:L.T,area:1},
  drone:{r:"Drone",p:"Starting at $350",d:"Every property is different. Call me and I'll give you an exact price.",area:1},
+ rC:{r:"Option C: Custom",p:"Priced for you",d:"More posts, more filming, more locations or photos, drone and 3D tours bundled in. Tell me what you need and I'll build the plan."},
  unsure:{r:"Let's just talk",d:"Tell me about your business and I'll tell you what makes sense. No pressure."}
 };
 var body=document.getElementById("ajBody"),panel=document.getElementById("ajPanel"),open=document.getElementById("ajOpen");
