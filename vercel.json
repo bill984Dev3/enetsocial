@@ -1,11 +1,55 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
   "redirects": [
     {
       "source": "/about",
       "destination": "/",
-      "permanent": false
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/#pick",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#pick",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/social-media-marketing-in-wilmington-de",
+      "destination": "/social",
+      "statusCode": 301
+    },
+    {
+      "source": "/social-media-marketing-in-wilmington-de/",
+      "destination": "/social",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:path*/",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/our-services",
@@ -13,23 +57,13 @@
       "permanent": true
     },
     {
-      "source": "/contact",
+      "source": "/our-services/",
       "destination": "/#pick",
       "permanent": true
     },
     {
-      "source": "/blog",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/social-media-marketing-in-wilmington-de",
-      "destination": "/social",
+      "source": "/:path+/",
+      "destination": "/:path+",
       "permanent": true
     }
   ],
