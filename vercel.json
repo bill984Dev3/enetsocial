@@ -1,13 +1,47 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/about", "destination": "/", "permanent": false },
-    { "source": "/our-services", "destination": "/#plans", "permanent": false },
-    { "source": "/contact", "destination": "/#plans", "permanent": false },
-    { "source": "/blog", "destination": "/", "permanent": false },
-    { "source": "/blog/:path*", "destination": "/", "permanent": false }
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/our-services",
+      "destination": "/#pick",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#pick",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-marketing-in-wilmington-de",
+      "destination": "/social",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
